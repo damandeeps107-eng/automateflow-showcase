@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good in Furniture — Handcrafted Solid Wood & Custom Furniture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --dark: #1E1712;
+      --dark-soft: #2C221B;
+      --wood: #A66E38;
+      --wood-light: #C68B59;
+      --text: #221C18;
+      --muted: #6E6259;
+      --border: #E8DFD5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--dark);
+      color: #EADBC8;
+      font-size: 13px;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--dark);
+      color: #F3E5D0;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .brand-name { font-weight: 700; font-size: 17px; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); display: block; margin-top: -2px; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--wood); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--dark); color: #FFF; }
+    .btn-primary:hover { background: var(--dark-soft); }
+    .btn-wood { background: var(--wood); color: #FFF; }
+    .btn-wood:hover { background: #8E5B2B; }
+    .btn-outline { background: transparent; color: var(--dark); border: 1.5px solid var(--dark); }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EFE6DA;
+      color: #6B4423;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 4.5vw, 56px);
+      line-height: 1.06;
+      color: var(--dark);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16.5px;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .trust-item strong { display: block; font-size: 18px; color: var(--dark); }
+    .trust-item span { font-size: 12.5px; color: var(--muted); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(30, 23, 18, 0.14);
+      background: #E8DFD5;
+      aspect-ratio: 4 / 3.4;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(30, 23, 18, 0.88);
+      backdrop-filter: blur(8px);
+      color: #FAF7F2;
+      padding: 14px 18px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .hero-badge strong { color: #F0C997; display: block; font-size: 14px; }
+
+    /* Section */
+    .section { max-width: 1200px; margin: 0 auto; padding: 64px 24px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: clamp(30px, 3.4vw, 42px); color: var(--dark); line-height: 1.1; }
+    .section-head p { color: var(--muted); max-width: 480px; font-size: 15px; }
+
+    /* Filter pills */
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--dark);
+      color: #FFF;
+      border-color: var(--dark);
+    }
+
+    /* Catalog Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(30, 23, 18, 0.08);
+    }
+    .card-img {
+      aspect-ratio: 4 / 3;
+      background: #EDE5DC;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .card-body h3 { font-size: 22px; color: var(--dark); margin-bottom: 6px; }
+    .card-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    .price-label { font-size: 12px; color: var(--muted); }
+    .price-label strong { display: block; font-size: 14.5px; color: var(--dark); }
+
+    /* Quote Section */
+    .quote-wrap {
+      background: var(--dark);
+      color: #FAF7F2;
+      border-radius: 24px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .quote-wrap h2 { font-size: clamp(30px, 3.2vw, 40px); color: #FFF; margin-bottom: 12px; line-height: 1.1; }
+    .quote-wrap p { color: #CFC2B4; font-size: 15px; margin-bottom: 24px; }
+    .perk-list { list-style: none; display: grid; gap: 12px; }
+    .perk-list li { display: flex; gap: 10px; align-items: center; font-size: 14px; color: #EFE6DA; }
+    .perk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wood-light); flex-shrink: 0; }
+
+    .quote-form {
+      background: var(--surface);
+      color: var(--text);
+      padding: 28px;
+      border-radius: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .quote-form h3 { font-size: 24px; color: var(--dark); margin-bottom: 4px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #FAF7F2;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .quote-wrap { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .quote-wrap { padding: 28px 20px; }
+      .trust-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Factory-Direct Custom Furniture • Solid Wood &amp; Modern Upholstery • Direct WhatsApp Support: +91 99007 72147
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <span class="brand-name">Good in Furniture</span>
+          <span class="brand-sub">Manufacturer &amp; Custom Showroom</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#quote">Custom Order</a>
+        <a href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20saw%20your%20website%20and%20want%20to%20enquire." target="_blank">WhatsApp Us</a>
+      </div>
+      <a href="#quote" class="btn btn-primary">Get Factory Quote</a>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div>
+      <div class="pill">Direct From Manufacturer • Custom Sizes</div>
+      <h1>Handcrafted Furniture Built to Fit Your Space &amp; Budget.</h1>
+      <p>
+        Skip middleman showroom markups. Order custom sofas, solid teak dining sets, hydraulic beds, and modular wardrobes crafted directly at our workshop.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Explore Catalog</a>
+        <a href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20please%20share%20your%20latest%20catalog%20and%20prices." target="_blank" class="btn btn-outline">Chat on WhatsApp</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><strong>Factory Direct</strong><span>No Retail Markup</span></div>
+        <div class="trust-item"><strong>Custom Finish</strong><span>Wood, Fabric &amp; Size</span></div>
+        <div class="trust-item"><strong>10-Yr Warranty</strong><span>Seasoned Solid Wood</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80" alt="Good in Furniture Living Room Showcase" />
+      <div class="hero-badge">
+        <div>
+          <strong>Made-to-Order Workshop</strong>
+          <span>Share room dimensions &amp; get instant estimate</span>
+        </div>
+        <a href="#quote" class="btn btn-wood" style="padding: 8px 14px; font-size: 12.5px;">Book Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="section-head">
+      <div>
+        <h2>Signature Collection</h2>
+      </div>
+      <p>Every piece can be customized in size, wood polish, and fabric shade. Tap any item to request factory pricing directly on WhatsApp.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards('all', this)">All Products</button>
+      <button class="filter-btn" onclick="filterCards('Living', this)">Sofas &amp; Living</button>
+      <button class="filter-btn" onclick="filterCards('Bedroom', this)">Beds &amp; Wardrobes</button>
+      <button class="filter-btn" onclick="filterCards('Dining', this)">Dining &amp; Consoles</button>
+    </div>
+
+    <div class="grid" id="catalogGrid">
+      <div class="card" data-cat="Living">
+        <div class="card-img">
+          <span class="card-tag">Living Room</span>
+          <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80" alt="L-Shape Lounger Sofa" />
+        </div>
+        <div class="card-body">
+          <h3>L-Shape Lounger Sofa</h3>
+          <p>High-density 40-D foam with solid wood frame &amp; stain-resistant suede or linen upholstery.</p>
+          <div class="card-foot">
+            <div class="price-label">Factory Direct<strong>Custom Size</strong></div>
+            <a class="btn btn-wood" style="padding: 9px 14px; font-size: 13px;" target="_blank" href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20want%20pricing%20for%20the%20L-Shape%20Lounger%20Sofa.">Get Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Bedroom">
+        <div class="card-img">
+          <span class="card-tag">Bedroom</span>
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Hydraulic King Storage Bed" />
+        </div>
+        <div class="card-body">
+          <h3>Hydraulic King Storage Bed</h3>
+          <p>Heavy-duty hydraulic lift storage with upholstered headboard &amp; termite-treated ply/teak base.</p>
+          <div class="card-foot">
+            <div class="price-label">Factory Direct<strong>King / Queen</strong></div>
+            <a class="btn btn-wood" style="padding: 9px 14px; font-size: 13px;" target="_blank" href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20want%20pricing%20for%20the%20Hydraulic%20King%20Storage%20Bed.">Get Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Dining">
+        <div class="card-img">
+          <span class="card-tag">Dining</span>
+          <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80" alt="6-Seater Solid Wood Dining" />
+        </div>
+        <div class="card-body">
+          <h3>6-Seater Solid Wood Dining</h3>
+          <p>Hand-finished natural grain tabletop with ergonomic cushioned chairs in matte walnut polish.</p>
+          <div class="card-foot">
+            <div class="price-label">Factory Direct<strong>4 / 6 / 8 Seater</strong></div>
+            <a class="btn btn-wood" style="padding: 9px 14px; font-size: 13px;" target="_blank" href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20want%20pricing%20for%20the%206-Seater%20Solid%20Wood%20Dining%20Set.">Get Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Living">
+        <div class="card-img">
+          <span class="card-tag">Accent Seating</span>
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Minimalist Accent Chair" />
+        </div>
+        <div class="card-body">
+          <h3>Minimalist Accent Armchair</h3>
+          <p>Sculpted solid wood legs paired with breathable boucle or cotton-linen cushions.</p>
+          <div class="card-foot">
+            <div class="price-label">Factory Direct<strong>20+ Shades</strong></div>
+            <a class="btn btn-wood" style="padding: 9px 14px; font-size: 13px;" target="_blank" href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20want%20pricing%20for%20the%20Minimalist%20Accent%20Armchair.">Get Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Dining">
+        <div class="card-img">
+          <span class="card-tag">TV &amp; Console</span>
+          <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80" alt="Fluted Wood TV Console" />
+        </div>
+        <div class="card-body">
+          <h3>Fluted Wood TV Console</h3>
+          <p>Soft-close drawers, concealed cable routing, and custom width options from 5 ft to 8 ft.</p>
+          <div class="card-foot">
+            <div class="price-label">Factory Direct<strong>Custom Width</strong></div>
+            <a class="btn btn-wood" style="padding: 9px 14px; font-size: 13px;" target="_blank" href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20want%20pricing%20for%20the%20Fluted%20Wood%20TV%20Console.">Get Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Bedroom">
+        <div class="card-img">
+          <span class="card-tag">Wardrobe</span>
+          <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80" alt="Modular Sliding Wardrobe" />
+        </div>
+        <div class="card-body">
+          <h3>Modular Sliding Wardrobe</h3>
+          <p>Floor-to-ceiling custom storage with soft-close channels, mirror panel &amp; organizer drawers.</p>
+          <div class="card-foot">
+            <div class="price-label">Factory Direct<strong>Made-to-Fit</strong></div>
+            <a class="btn btn-wood" style="padding: 9px 14px; font-size: 13px;" target="_blank" href="https://wa.me/919900772147?text=Hi%20Good%20in%20Furniture%2C%20I%20want%20pricing%20for%20the%20Modular%20Sliding%20Wardrobe.">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="section">
+    <div class="quote-wrap">
+      <div>
+        <h2>Need Custom Dimensions or Bulk Home Setup?</h2>
+        <p>Share your requirement below and our workshop team will send you wood/fabric options and an exact factory-direct estimate on WhatsApp.</p>
+        <ul class="perk-list">
+          <li><span class="perk-dot"></span> Live video walkthrough of workshop &amp; wood quality</li>
+          <li><span class="perk-dot"></span> Custom polish, fabric &amp; size tailored to your home</li>
+          <li><span class="perk-dot"></span> Direct WhatsApp updates from crafting to delivery</li>
+        </ul>
+      </div>
+
+      <form class="quote-form" onsubmit="sendWhatsAppQuote(event)">
+        <h3>Request Instant WhatsApp Estimate</h3>
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" id="qName" placeholder="e.g., Rahul Sharma" required />
+        </div>
+        <div class="field">
+          <label>Furniture Category</label>
+          <select id="qCategory">
+            <option>Sofa Set / L-Shape Lounger</option>
+            <option>Hydraulic Storage Bed</option>
+            <option>Dining Table Set</option>
+            <option>Modular Wardrobe / TV Unit</option>
+            <option>Full Home Furniture Package</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>City &amp; Preferred Finish / Size</label>
+          <input type="text" id="qNote" placeholder="e.g., Bangalore, Walnut polish, 7x5 ft" required />
+        </div>
+        <button type="submit" class="btn btn-wood" style="width: 100%; padding: 13px;">Send Inquiry on WhatsApp →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Good in Furniture</strong> — Factory-Direct Custom Furniture • WhatsApp: +91 99007 72147
+    <br />Interactive Demo Preview prepared for Good in Furniture
+  </footer>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#catalogGrid .card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function sendWhatsAppQuote(e) {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const cat = document.getElementById('qCategory').value;
+      const note = document.getElementById('qNote').value.trim();
+      const msg = `Hi Good in Furniture, I'm ${name}. Looking for: ${cat}. Details: ${note}. Please share factory quote & options.`;
+      window.open(`https://wa.me/919900772147?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CM Marble — Wholesale Marble &amp; Granite Supplier | Kishangarh, Rajasthan</title>
-  <meta name="description" content="CM Marble Kishangarh — Wholesale supplier of finest quality Marble &amp; Granite. Royal Granite Collection, Top 10 Granite Under ₹50/sq.ft., Italian Marble &amp; Bulk Project Supply." />
+  <title>CM Marble — Wholesale Marble &amp; Granite Warehouse | Kishangarh</title>
+  <meta name="description" content="CM Marble Kishangarh — Wholesale Marble &amp; Granite Stockyard. Top 10 Granite Under ₹50/sq.ft., Royal Granite Collection, Italian Marble &amp; Bulk Project Supply." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,23 +35,42 @@
   <style>
     :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
     html, body { margin: 0; padding: 0; background: #FAF9F6; color: #141413; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    .typo-hero { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.25rem, 4.4vw, 3.85rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
-    .typo-h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.8rem, 3vw, 2.65rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+    .typo-hero { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.15rem, 4.3vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+    .typo-h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.75rem, 3vw, 2.55rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
     .typo-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
 
     .min-header { background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(20, 20, 19, 0.08); transition: all 0.35s var(--ease); }
     .min-header.scrolled { box-shadow: 0 10px 30px -14px rgba(20, 20, 19, 0.14); }
 
-    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease), visibility 0.9s; }
+    /* Hero Warehouse Slides + Ken Burns */
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s var(--ease), visibility 1s; }
     .hero-slide.active { opacity: 1; visibility: visible; }
-    .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 7s ease-out; }
-    .hero-slide.active .hero-img { transform: scale(1.06); }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 7.5s ease-out; }
+    .hero-slide.active .hero-img { transform: scale(1.07); }
+
+    /* Animated Hero Text Entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { animation: heroFadeUp 0.8s var(--ease) 0.1s both; }
+    .anim-2 { animation: heroFadeUp 0.85s var(--ease) 0.25s both; }
+    .anim-3 { animation: heroFadeUp 0.85s var(--ease) 0.4s both; }
+    .anim-4 { animation: heroFadeUp 0.85s var(--ease) 0.55s both; }
+    .anim-5 { animation: heroFadeUp 0.85s var(--ease) 0.7s both; }
+
+    /* Rotating Specialty Text */
+    .ticker-wrap { display: inline-block; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+    .ticker-out { opacity: 0; transform: translateY(-6px); }
 
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .stone-card { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-    .stone-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px rgba(20, 20, 19, 0.12); }
+    .stone-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px rgba(20, 20, 19, 0.14); }
+
+    .filter-tab { transition: all 0.25s var(--ease); cursor: pointer; }
+    .filter-tab.active { background: #141413; color: #FFFFFF; border-color: #141413; }
 
     .btn-pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.7rem; border-radius: 9999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 0.3s var(--ease); cursor: pointer; }
     .btn-pill:hover { transform: translateY(-2px); }
@@ -63,7 +82,7 @@
   <header id="mainNav" class="min-header fixed top-0 left-0 right-0 z-50">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3.5 shrink-0">
-        <img src="assets/cm_marble_logo.jpg" alt="CM Marble Official Logo" class="h-12 w-12 object-cover rounded-lg border border-royalGold/30 shadow-sm" />
+        <img src="assets/cm_marble_logo.jpg" alt="CM Marble Official Logo" class="h-12 w-12 object-cover rounded-lg border border-royalGold/40 shadow-sm" />
         <div class="leading-tight">
           <span class="block font-display text-sm sm:text-base font-extrabold tracking-[0.1em] uppercase text-obsidian">CM Marble</span>
           <span class="block text-[10px] font-medium tracking-[0.12em] uppercase text-slateMuted">Kishangarh &bull; Wholesale Marble &amp; Granite</span>
@@ -71,7 +90,7 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold text-obsidian/80">
-        <a href="#collections" class="hover:text-royalGold transition">Collections</a>
+        <a href="#catalog" class="hover:text-royalGold transition">Stone Catalog &amp; Rates</a>
         <a href="#buyers" class="hover:text-royalGold transition">Dealers &amp; Builders</a>
         <a href="#yard" class="hover:text-royalGold transition">Kishangarh Yard</a>
       </nav>
@@ -79,100 +98,231 @@
       <div class="flex items-center gap-4">
         <a href="tel:+918905932448" class="hidden md:inline-block text-xs font-semibold text-obsidian hover:text-royalGold transition">+91 89059 32448</a>
         <a href="#quote" class="px-5 py-2.5 rounded-full bg-obsidian text-white text-xs font-semibold tracking-wide hover:bg-royalGold transition shadow-sm">
-          Get Wholesale Quote
+          Get Wholesale Rate
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Full-Bleed Animated Background Hero -->
-  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-obsidian flex items-end pb-16 sm:pb-24 pt-36">
+  <!-- Full-Bleed Animated Marble Warehouse Hero -->
+  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-obsidian flex items-end pb-14 sm:pb-20 pt-32">
+    <!-- Slide 1: Real Kishangarh Marble & Granite Warehouse -->
     <div class="hero-slide active" data-slide="0">
-      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1800&q=85" alt="CM Marble — Luxury Marble & Granite Flooring" class="hero-img" />
-      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(20,20,19,0.9) 0%, rgba(20,20,19,0.62) 55%, rgba(20,20,19,0.22) 100%);"></div>
+      <img src="assets/cm_marble_warehouse_hero.jpg" alt="CM Marble Kishangarh Wholesale Marble and Granite Warehouse" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16,16,15,0.90) 0%, rgba(16,16,15,0.62) 55%, rgba(16,16,15,0.25) 100%);"></div>
     </div>
 
+    <!-- Slide 2: White Marble Quarry & Heavy Blocks -->
     <div class="hero-slide" data-slide="1">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85" alt="CM Marble — Architectural Stone & Staircase Work" class="hero-img" />
-      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(20,20,19,0.9) 0%, rgba(20,20,19,0.62) 55%, rgba(20,20,19,0.22) 100%);"></div>
+      <img src="https://images.unsplash.com/photo-1782067170999-9cea25e8ae53?auto=format&fit=crop&w=1600&q=85" alt="Direct Marble Quarry & Block Sourcing" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16,16,15,0.90) 0%, rgba(16,16,15,0.62) 55%, rgba(16,16,15,0.25) 100%);"></div>
     </div>
 
+    <!-- Slide 3: Large Stone Block Yard -->
     <div class="hero-slide" data-slide="2">
-      <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1800&q=85" alt="CM Marble — Premium Granite Kitchen & Elevation Slabs" class="hero-img" />
-      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(20,20,19,0.9) 0%, rgba(20,20,19,0.62) 55%, rgba(20,20,19,0.22) 100%);"></div>
+      <img src="https://images.unsplash.com/photo-1759494373228-f2b9f5d0dc2f?auto=format&fit=crop&w=1600&q=85" alt="Bulk Stone Block Stockyard" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16,16,15,0.90) 0%, rgba(16,16,15,0.62) 55%, rgba(16,16,15,0.25) 100%);"></div>
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
       <div class="max-w-2xl">
-        <span class="typo-eyebrow text-royalGold block mb-4">Kishangarh, Rajasthan &bull; Direct Wholesale Supplier</span>
-        <h1 class="typo-hero text-white mb-6">
-          Finest Quality Marble &amp; Granite — Built on Look, Quality &amp; Value.
+        <div class="anim-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-royalGold/40 backdrop-blur-md mb-5">
+          <span class="w-2 h-2 rounded-full bg-royalGold animate-pulse"></span>
+          <span id="heroTicker" class="ticker-wrap text-[11px] font-bold tracking-[0.16em] uppercase text-royalGold">
+            Royal Granite Collection &bull; Ready Stock in Kishangarh
+          </span>
+        </div>
+
+        <h1 class="anim-2 typo-hero text-white mb-5">
+          Finest Quality Marble &amp; Granite Direct From Kishangarh Yard.
         </h1>
-        <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-8 max-w-xl">
-          From our Royal Granite Collection and Top 10 Granite under &#8377;50/sq.ft. to Italian &amp; Indian Marble lots — supplying dealers, builders, contractors, and luxury homes across India.
+
+        <p class="anim-3 text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+          From <strong class="text-white">Top 10 Granite under &#8377;50/sq.ft.</strong> to <strong class="text-white">Italian Marble &amp; Royal Granite</strong> — uniform lot-matched slabs for dealers, builders, and luxury homes.
         </p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#collections" class="btn-pill bg-white text-obsidian hover:bg-royalGold hover:text-white">
-            Explore Stone Range
+        <div class="anim-4 flex flex-wrap items-center gap-4 mb-10">
+          <a href="#catalog" class="btn-pill bg-white text-obsidian hover:bg-royalGold hover:text-white">
+            View Stone Catalog &amp; Rates
           </a>
-          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20your%20latest%20marble%20and%20granite%20lot%20photos%20and%20wholesale%20rates." target="_blank" rel="noopener" class="btn-pill bg-white/10 text-white border border-white/25 backdrop-blur-md hover:bg-white/20">
-            WhatsApp Yard Direct
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20today%27s%20marble%20and%20granite%20wholesale%20rate%20list." target="_blank" rel="noopener" class="btn-pill bg-white/10 text-white border border-white/30 backdrop-blur-md hover:bg-white/20">
+            WhatsApp Rate List
           </a>
+        </div>
+
+        <!-- Yard Highlights Strip -->
+        <div class="anim-5 grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-white/15">
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">&#8377;42+</div>
+            <div class="text-[11px] text-white/65">Granite Starting / sq.ft.</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">18–20mm</div>
+            <div class="text-[11px] text-white/65">Calibrated Slab Polish</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">Pan-India</div>
+            <div class="text-[11px] text-white/65">Direct Truck Dispatch</div>
+          </div>
         </div>
       </div>
 
-      <div class="mt-12 flex items-center gap-3">
-        <button onclick="setHeroSlide(0)" class="hero-dot h-1.5 w-10 rounded-full bg-white transition-all" aria-label="Slide 1"></button>
-        <button onclick="setHeroSlide(1)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 2"></button>
-        <button onclick="setHeroSlide(2)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 3"></button>
+      <!-- Slide Dots -->
+      <div class="mt-8 flex items-center gap-3">
+        <button onclick="setHeroSlide(0)" class="hero-dot h-1.5 w-10 rounded-full bg-white transition-all" aria-label="Warehouse View"></button>
+        <button onclick="setHeroSlide(1)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Quarry Sourcing"></button>
+        <button onclick="setHeroSlide(2)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Block Stockyard"></button>
       </div>
     </div>
   </section>
 
-  <!-- Stone Collections -->
-  <section id="collections" class="py-20 sm:py-28 max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+  <!-- Wholesale Stone & Price Catalog -->
+  <section id="catalog" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
       <div>
-        <span class="typo-eyebrow text-royalGold block mb-3">Our Core Range</span>
-        <h2 class="typo-h2 text-obsidian">Marble &amp; Granite Collections</h2>
+        <span class="typo-eyebrow text-royalGold block mb-2.5">Wholesale Catalog</span>
+        <h2 class="typo-h2 text-obsidian">Marble &amp; Granite Lots With Indicative Rates</h2>
       </div>
-      <p class="text-sm text-slateMuted max-w-md leading-relaxed">
-        Carefully selected slabs that combine high visual appeal, structural strength, and strong resale &amp; project value.
-      </p>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterStones('all', this)" class="filter-tab active px-4 py-2 rounded-full text-xs font-semibold border border-obsidian/15 bg-white text-obsidian">All Stones</button>
+        <button onclick="filterStones('budget', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-obsidian/15 bg-white text-obsidian">Under &#8377;50 Granite</button>
+        <button onclick="filterStones('granite', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-obsidian/15 bg-white text-obsidian">Royal Granite</button>
+        <button onclick="filterStones('marble', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-obsidian/15 bg-white text-obsidian">Italian &amp; Indian Marble</button>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-      <div class="reveal stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/8">
-        <div class="aspect-[16/10] overflow-hidden bg-travertine">
-          <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=80" alt="Premium Royal Granite Collection" class="w-full h-full object-cover" />
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Card 1: Top 10 Granite Under ₹50 -->
+      <div class="stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/10" data-cat="budget granite">
+        <div class="relative aspect-[16/10] overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1776278515692-87e1ba3f4d34?auto=format&fit=crop&w=1000&q=85" alt="Rajasthan Speckled Granite Under 50" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-royalGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Top 10 Under &#8377;50</span>
         </div>
         <div class="p-6">
-          <span class="text-[11px] font-bold tracking-widest uppercase text-royalGold">01 / Signature Range</span>
-          <h3 class="font-display text-xl font-bold text-obsidian mt-1 mb-2">Royal Granite Collection</h3>
-          <p class="text-sm text-slateMuted leading-relaxed">High-demand Indian granites in mirror polish &amp; leather finishes for kitchens, staircases, and commercial elevations.</p>
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-obsidian">P-White &amp; Rajasthan Granite</h3>
+            <span class="font-display text-base font-extrabold text-royalGold shrink-0">&#8377;42 – &#8377;49 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateMuted leading-relaxed mb-4">High-demand budget granite for new marble shops, apartments, staircases, and commercial flooring.</p>
+          <div class="flex items-center justify-between text-[11px] text-obsidian/75 border-t border-obsidian/8 pt-3 mb-4">
+            <span>Thickness: <strong>16–18mm</strong></span>
+            <span>Finish: <strong>Gloss / Flamed</strong></span>
+          </div>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20lot%20photos%20of%20Top%2010%20Granite%20Under%20Rs.50." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-travertine hover:bg-obsidian hover:text-white text-xs font-bold text-obsidian transition">
+            Get Lot Photos on WhatsApp &rarr;
+          </a>
         </div>
       </div>
 
-      <div class="reveal stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/8">
-        <div class="aspect-[16/10] overflow-hidden bg-travertine">
-          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" alt="Top 10 Granite Under 50" class="w-full h-full object-cover" />
+      <!-- Card 2: Black Galaxy / Absolute Black Granite -->
+      <div class="stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/10" data-cat="granite">
+        <div class="relative aspect-[16/10] overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1550053808-52a75a05955d?auto=format&fit=crop&w=1000&q=85" alt="Black Galaxy & Absolute Black Granite Slab" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-royalGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Royal Granite</span>
         </div>
         <div class="p-6">
-          <span class="text-[11px] font-bold tracking-widest uppercase text-royalGold">02 / High-Value Series</span>
-          <h3 class="font-display text-xl font-bold text-obsidian mt-1 mb-2">Top 10 Granite Under &#8377;50/sq.ft.</h3>
-          <p class="text-sm text-slateMuted leading-relaxed">Fast-moving, budget-smart granite colours curated for new marble showrooms, flats, and turnkey housing projects.</p>
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-obsidian">Black Galaxy &amp; Jet Black</h3>
+            <span class="font-display text-base font-extrabold text-royalGold shrink-0">&#8377;68 – &#8377;115 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateMuted leading-relaxed mb-4">Deep mirror-polish &amp; leather-finish black granite built for luxury kitchen countertops, steps, and facades.</p>
+          <div class="flex items-center justify-between text-[11px] text-obsidian/75 border-t border-obsidian/8 pt-3 mb-4">
+            <span>Thickness: <strong>18–20mm</strong></span>
+            <span>Finish: <strong>Mirror / Leather</strong></span>
+          </div>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20rates%20and%20photos%20of%20Black%20Galaxy%20and%20Jet%20Black%20Granite." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-travertine hover:bg-obsidian hover:text-white text-xs font-bold text-obsidian transition">
+            Get Lot Photos on WhatsApp &rarr;
+          </a>
         </div>
       </div>
 
-      <div class="reveal stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/8">
-        <div class="aspect-[16/10] overflow-hidden bg-travertine">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Italian & Indian Marble Slabs" class="w-full h-full object-cover" />
+      <!-- Card 3: Italian White Statuario Marble -->
+      <div class="stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/10" data-cat="marble">
+        <div class="relative aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?auto=format&fit=crop&w=1000&q=85" alt="Statuario & White Italian Marble Slab" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-royalGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Italian Marble</span>
         </div>
         <div class="p-6">
-          <span class="text-[11px] font-bold tracking-widest uppercase text-royalGold">03 / Luxury Flooring</span>
-          <h3 class="font-display text-xl font-bold text-obsidian mt-1 mb-2">Italian &amp; Indian Marble</h3>
-          <p class="text-sm text-slateMuted leading-relaxed">Uniform lot-matched marble slabs with natural veining for grand living spaces, villas, hotels, and foyers.</p>
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-obsidian">Statuario &amp; White Marble</h3>
+            <span class="font-display text-base font-extrabold text-royalGold shrink-0">&#8377;165 – &#8377;360 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateMuted leading-relaxed mb-4">Bookmatched imported white marble lots with clean natural grey veining for villas, living rooms, and lobbies.</p>
+          <div class="flex items-center justify-between text-[11px] text-obsidian/75 border-t border-obsidian/8 pt-3 mb-4">
+            <span>Thickness: <strong>18–20mm</strong></span>
+            <span>Finish: <strong>Italian Resin</strong></span>
+          </div>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20Statuario%20and%20Italian%20White%20Marble%20lots." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-travertine hover:bg-obsidian hover:text-white text-xs font-bold text-obsidian transition">
+            Get Lot Photos on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4: Gold-Veined Onyx & Designer Marble -->
+      <div class="stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/10" data-cat="marble">
+        <div class="relative aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1786673218600-b44d3e7936b6?auto=format&fit=crop&w=1000&q=85" alt="Gold Veined Designer Marble Slab" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-royalGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Designer Lot</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-obsidian">Gold-Veined &amp; Onyx Slabs</h3>
+            <span class="font-display text-base font-extrabold text-royalGold shrink-0">&#8377;95 – &#8377;185 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateMuted leading-relaxed mb-4">Rich gold-veined natural slabs curated for TV backdrops, mandir spaces, hotel receptions, and feature walls.</p>
+          <div class="flex items-center justify-between text-[11px] text-obsidian/75 border-t border-obsidian/8 pt-3 mb-4">
+            <span>Thickness: <strong>18mm</strong></span>
+            <span>Finish: <strong>Diamond Polish</strong></span>
+          </div>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20Gold-Veined%20and%20Onyx%20Marble%20slab%20photos." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-travertine hover:bg-obsidian hover:text-white text-xs font-bold text-obsidian transition">
+            Get Lot Photos on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 5: Lakha Red / Warm Granite -->
+      <div class="stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/10" data-cat="granite">
+        <div class="relative aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1789659529666-1d94bbc60381?auto=format&fit=crop&w=1000&q=85" alt="Lakha Red & Warm Royal Granite" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-royalGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Royal Granite</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-obsidian">Lakha Red &amp; Imperial Granite</h3>
+            <span class="font-display text-base font-extrabold text-royalGold shrink-0">&#8377;58 – &#8377;95 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateMuted leading-relaxed mb-4">Vibrant natural red &amp; warm-toned granite slabs ideal for exterior elevation, temple steps, and heavy traffic areas.</p>
+          <div class="flex items-center justify-between text-[11px] text-obsidian/75 border-t border-obsidian/8 pt-3 mb-4">
+            <span>Thickness: <strong>18–20mm</strong></span>
+            <span>Finish: <strong>High Gloss</strong></span>
+          </div>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20Lakha%20Red%20and%20Imperial%20Granite%20lots." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-travertine hover:bg-obsidian hover:text-white text-xs font-bold text-obsidian transition">
+            Get Lot Photos on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 6: Emerald / Green-Grey Marble -->
+      <div class="stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/10" data-cat="marble budget">
+        <div class="relative aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1786673208615-8847e4547cd4?auto=format&fit=crop&w=1000&q=85" alt="Green & Grey Veined Indian Marble" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-royalGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Indian Marble</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-obsidian">Forest Green &amp; Grey Marble</h3>
+            <span class="font-display text-base font-extrabold text-royalGold shrink-0">&#8377;48 – &#8377;120 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateMuted leading-relaxed mb-4">Bold natural veining in forest green &amp; smoky grey tones for bathrooms, lobby borders, and luxury flooring.</p>
+          <div class="flex items-center justify-between text-[11px] text-obsidian/75 border-t border-obsidian/8 pt-3 mb-4">
+            <span>Thickness: <strong>18mm</strong></span>
+            <span>Finish: <strong>Polish / Honed</strong></span>
+          </div>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20please%20share%20Forest%20Green%20and%20Grey%20Marble%20rates." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-travertine hover:bg-obsidian hover:text-white text-xs font-bold text-obsidian transition">
+            Get Lot Photos on WhatsApp &rarr;
+          </a>
         </div>
       </div>
     </div>
@@ -183,31 +333,31 @@
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <div class="reveal max-w-xl mb-12">
         <span class="typo-eyebrow text-royalGold block mb-3">Who We Supply</span>
-        <h2 class="typo-h2 text-obsidian">Tailored for Every Buyer Segment</h2>
+        <h2 class="typo-h2 text-obsidian">Look &bull; Quality &bull; Demand &bull; Project Value</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="reveal bg-white p-7 rounded-2xl border border-obsidian/8">
           <span class="text-xs font-bold uppercase tracking-widest text-royalGold">Showrooms &amp; Dealers</span>
           <h4 class="font-display text-lg font-bold text-obsidian mt-2 mb-2">New Marble &amp; Granite Shops</h4>
-          <p class="text-sm text-slateMuted leading-relaxed">Stock high-demand colours and fast-moving designs that attract walk-in customers and boost counter turnover.</p>
+          <p class="text-sm text-slateMuted leading-relaxed">Stock fast-moving colours and demanding granite lots that make walk-in buyers stop and place orders.</p>
         </div>
         <div class="reveal bg-white p-7 rounded-2xl border border-obsidian/8">
           <span class="text-xs font-bold uppercase tracking-widest text-royalGold">Bulk Supply</span>
           <h4 class="font-display text-lg font-bold text-obsidian mt-2 mb-2">Builders &amp; Contractors</h4>
-          <p class="text-sm text-slateMuted leading-relaxed">Consistent full-lot quantities for Villas, Flats, Hotels, Apartments, and Commercial Projects with reliable dispatch.</p>
+          <p class="text-sm text-slateMuted leading-relaxed">Full-truck and container quantities for Villas, Flats, Hotels, Apartments, and Commercial Projects.</p>
         </div>
         <div class="reveal bg-white p-7 rounded-2xl border border-obsidian/8">
           <span class="text-xs font-bold uppercase tracking-widest text-royalGold">Direct Homeowners</span>
           <h4 class="font-display text-lg font-bold text-obsidian mt-2 mb-2">Home Flooring &amp; Kitchen</h4>
-          <p class="text-sm text-slateMuted leading-relaxed">Flooring, Staircase, Kitchen Countertops, Elevation &amp; Interiors — balancing budget with a rich luxury look.</p>
+          <p class="text-sm text-slateMuted leading-relaxed">Flooring, Staircase, Kitchen Countertops, Elevation &amp; Interiors — budget-smart rates with a luxury finish.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Kishangarh Yard & Quote -->
-  <section id="yard" class="py-20 sm:py-28 max-w-7xl mx-auto px-5 sm:px-8">
+  <section id="yard" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
     <div id="quote" class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 bg-obsidian text-white rounded-3xl p-8 sm:p-12 shadow-xl items-center">
       <div class="lg:col-span-5 space-y-4">
         <span class="typo-eyebrow text-royalGold block">Visit or Enquire Direct</span>
@@ -224,7 +374,7 @@
       <div class="lg:col-span-7">
         <form onsubmit="sendWhatsAppQuote(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <input id="qName" type="text" required placeholder="Your Name / Shop / Company" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-royalGold" />
-          <input id="qType" type="text" required placeholder="Requirement (e.g. Granite Under ₹50, Italian Marble)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-royalGold" />
+          <input id="qType" type="text" required placeholder="Stone (e.g. Granite Under ₹50, Italian Marble)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-royalGold" />
           <input id="qArea" type="text" placeholder="Approx. Qty (e.g. 3,000 sq.ft. / 1 Truck)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-royalGold" />
           <button type="submit" class="px-6 py-3.5 rounded-xl bg-royalGold text-white font-display text-sm font-bold hover:bg-white hover:text-obsidian transition cursor-pointer">
             Get Lot Photos on WhatsApp &rarr;
@@ -242,6 +392,7 @@
     const nav = document.getElementById('mainNav');
     window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
 
+    // Hero Carousel
     let curSlide = 0;
     const slides = document.querySelectorAll('.hero-slide');
     const dots = document.querySelectorAll('.hero-dot');
@@ -254,11 +405,39 @@
           : 'hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all';
       });
     }
-    setInterval(() => setHeroSlide((curSlide + 1) % slides.length), 5000);
+    setInterval(() => setHeroSlide((curSlide + 1) % slides.length), 5500);
 
+    // Animated Rotating Hero Specialty Ticker
+    const tickerLines = [
+      'Royal Granite Collection • Ready Stock in Kishangarh',
+      'Top 10 Granite Under ₹50/sq.ft. • Bulk & Dealer Rates',
+      'Italian & Indian Marble • 18–20mm Calibrated Slabs'
+    ];
+    let tIdx = 0;
+    const tickerEl = document.getElementById('heroTicker');
+    setInterval(() => {
+      tickerEl.classList.add('ticker-out');
+      setTimeout(() => {
+        tIdx = (tIdx + 1) % tickerLines.length;
+        tickerEl.textContent = tickerLines[tIdx];
+        tickerEl.classList.remove('ticker-out');
+      }, 380);
+    }, 3600);
+
+    // Category Filter Tabs
+    function filterStones(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#catalogGrid > div').forEach(card => {
+        const cats = card.getAttribute('data-cat') || '';
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+      });
+    }
+
+    // Scroll Reveal
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
     function sendWhatsAppQuote(e) {

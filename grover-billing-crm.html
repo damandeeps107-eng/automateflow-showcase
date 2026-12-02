@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grover Fabric — Complete Billing, Inventory, Reports &amp; Khata CRM</title>
+  <title>Grover Fabric — Enterprise Billing, Inventory &amp; Khata CRM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -14,12 +14,11 @@
       theme: {
         extend: {
           colors: {
+            royal: '#1D4ED8',
+            royalDark: '#1E40AF',
+            canvas: '#F4F6FA',
             ink: '#0F172A',
-            brand: '#4F46E5',
-            brandSoft: '#EEF2FF',
-            emeraldSoft: '#ECFDF5',
-            amberSoft: '#FFFBEB',
-            roseSoft: '#FFF1F2'
+            muted: '#64748B'
           },
           fontFamily: {
             display: ['Plus Jakarta Sans', 'sans-serif'],
@@ -30,8 +29,16 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; background: #F8FAFC; color: #0F172A; }
-    .nav-btn.active { background: #4F46E5; color: #FFFFFF; box-shadow: 0 6px 16px -6px rgba(79,70,229,0.5); }
+    body { font-family: 'Inter', sans-serif; background: #F4F6FA; color: #0F172A; -webkit-font-smoothing: antialiased; }
+    .nav-item { transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-item.active { background: #1D4ED8; color: #FFFFFF; box-shadow: 0 4px 12px -2px rgba(29, 78, 216, 0.35); }
+    .nav-item.active svg { color: #FFFFFF; }
+    .tab-panel { animation: fadeSlide 0.25s ease-out; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .elevated-card { background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06); }
     @media print {
       .no-print { display: none !important; }
       #invoiceModal { position: static !important; background: white !important; padding: 0 !important; }
@@ -40,390 +47,483 @@
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- Sidebar -->
-  <aside class="no-print w-full lg:w-64 bg-ink text-white shrink-0 flex flex-col justify-between p-5">
+  <!-- Crisp White Left Sidebar (Dribbble Reference Style) -->
+  <aside class="no-print w-full lg:w-60 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 shrink-0 flex flex-col justify-between">
     <div>
-      <div class="flex items-center gap-3 pb-6 border-b border-white/10">
-        <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center font-display font-extrabold text-lg">GF</div>
-        <div>
-          <div id="sideShopName" class="font-display font-bold text-sm tracking-wide">GROVER FABRIC</div>
-          <div class="text-[11px] text-slate-400">Billing &amp; Management CRM</div>
+      <!-- Brand Header -->
+      <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-100">
+        <div class="w-8 h-8 rounded-lg bg-royal text-white flex items-center justify-center font-display font-extrabold text-sm">GF</div>
+        <div class="leading-tight">
+          <div id="sideShopName" class="font-display font-bold text-sm text-ink">Grover Fabric</div>
+          <div class="text-[10px] font-medium text-muted">Billing &amp; Khata CRM</div>
         </div>
       </div>
 
-      <nav class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2">
-        <button onclick="switchTab('dashboard', this)" class="nav-btn active flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-left transition cursor-pointer">
+      <!-- Navigation -->
+      <nav class="p-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
+        <button onclick="switchTab('dashboard', this)" class="nav-item active flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           <span>Dashboard</span>
         </button>
-        <button onclick="switchTab('billing', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
-          <span>+ New Meter Bill</span>
+
+        <button onclick="switchTab('bills', this)" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Bills &amp; Meter POS</span>
         </button>
-        <button onclick="switchTab('inventory', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
+
+        <button onclick="switchTab('inventory', this)" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
           <span>Inventory &amp; Variants</span>
         </button>
-        <button onclick="switchTab('customers', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
-          <span>Customers &amp; History</span>
+
+        <button onclick="switchTab('customers', this)" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Customers &amp; Khata</span>
         </button>
-        <button onclick="switchTab('reports', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
-          <span>Sales &amp; Profit Reports</span>
+
+        <button onclick="switchTab('reports', this)" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Reports &amp; Profit</span>
         </button>
-        <button onclick="switchTab('settings', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
+
+        <button onclick="switchTab('settings', this)" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>Settings &amp; Users</span>
         </button>
       </nav>
     </div>
 
-    <div class="hidden lg:block pt-6 border-t border-white/10 text-[11px] text-slate-400">
-      <div class="font-semibold text-white mb-1">Complete Business Suite</div>
-      <p>Sales, Revenue, Meter Stock, Party History, Profit Reports &amp; Multi-User Access.</p>
+    <div class="hidden lg:block p-4 border-t border-slate-100 text-[11px] text-slate-500">
+      <div class="font-semibold text-ink mb-0.5">Cloud Synced</div>
+      <div>HSN 5407 &bull; GST Ready</div>
     </div>
   </aside>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto">
+  <!-- Right Workspace Area -->
+  <div class="flex-1 flex flex-col min-w-0">
 
-    <!-- Top Bar -->
-    <div class="no-print flex flex-wrap items-center justify-between gap-4 mb-7">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-brand">Grover Fabric &bull; Cloud Billing &amp; CRM</span>
-        <h1 id="pageTitle" class="font-display text-2xl font-bold text-ink">Sales, Revenue &amp; Overview</h1>
+    <!-- Royal Blue Top Header Bar (Matching Dribbble Reference) -->
+    <header class="no-print h-16 bg-royal text-white px-4 sm:px-7 flex items-center justify-between gap-4 shadow-sm">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <div class="relative w-full">
+          <input id="globalSearch" type="text" oninput="onGlobalSearch()" placeholder="Search party, invoice #, or fabric..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-white text-ink text-xs placeholder-slate-400 focus:outline-none shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
       </div>
-      <button onclick="switchTab('billing', document.querySelectorAll('.nav-btn')[1])" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-bold shadow-sm hover:bg-indigo-700 transition cursor-pointer">
-        + Create New Meter Bill
-      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-royalDark/80 border border-white/15 text-[11px] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Today: <span id="topTodaySale">&#8377;48,650</span></span>
+        </div>
+
+        <button onclick="openNewBillScreen()" class="px-4 py-1.5 rounded-lg bg-white text-royal font-display text-xs font-bold hover:bg-slate-100 transition shadow-sm cursor-pointer">
+          + CREATE NEW
+        </button>
+
+        <div class="w-8 h-8 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-xs font-bold">
+          GF
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Subheader -->
+    <div class="no-print bg-white border-b border-slate-200 px-5 sm:px-7 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="text-slate-400">Grover Fabric</span>
+        <span class="text-slate-300">/</span>
+        <span id="breadcrumbTitle" class="font-bold text-ink">Dashboard Overview</span>
+      </div>
+      <div class="text-[11px] text-slate-500">02 Dec 2026 &bull; Delhi Main Showroom</div>
     </div>
 
-    <!-- TAB 1: DASHBOARD -->
-    <section id="tab-dashboard" class="space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Monthly Revenue</div>
-          <div id="statSale" class="font-display text-2xl font-extrabold text-ink mt-1">&#8377;4,86,500</div>
-          <div class="text-[11px] text-emerald-600 font-semibold mt-1">+18.4% vs last month</div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Estimated Net Profit</div>
-          <div id="statProfit" class="font-display text-2xl font-extrabold text-emerald-600 mt-1">&#8377;1,21,625</div>
-          <div class="text-[11px] text-slate-500 mt-1">25.0% avg margin</div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Pending Party Udhaar</div>
-          <div id="statUdhaar" class="font-display text-2xl font-extrabold text-rose-600 mt-1">&#8377;1,24,500</div>
-          <div class="text-[11px] text-slate-500 mt-1">3 parties due</div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Total Fabric Stock</div>
-          <div id="statMeters" class="font-display text-2xl font-extrabold text-brand mt-1">4,280 m</div>
-          <div id="statInvCount" class="text-[11px] text-amber-600 font-semibold mt-1">142 Invoices &bull; 1 Low Stock</div>
-        </div>
-      </div>
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 p-5 sm:p-7 max-w-6xl w-full mx-auto space-y-6">
 
-      <!-- 7-Day Revenue Bar Chart + Recent Invoices -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="font-display font-bold text-sm text-ink">Last 7 Days Sales</h2>
-            <span class="text-[11px] text-emerald-600 font-bold">Total: &#8377;2,14,800</span>
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Monthly Revenue</div>
+            <div id="statSale" class="font-display text-2xl font-extrabold text-ink mt-1">&#8377;4,86,500</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">+18.4% vs last month</div>
           </div>
-          <div class="h-44 flex items-end justify-between gap-2 pt-4 border-b border-slate-100 pb-2">
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brandSoft rounded-t-lg h-16"></div><span class="text-[10px] text-slate-400">Mon</span></div>
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brandSoft rounded-t-lg h-24"></div><span class="text-[10px] text-slate-400">Tue</span></div>
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brandSoft rounded-t-lg h-20"></div><span class="text-[10px] text-slate-400">Wed</span></div>
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brandSoft rounded-t-lg h-28"></div><span class="text-[10px] text-slate-400">Thu</span></div>
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brandSoft rounded-t-lg h-24"></div><span class="text-[10px] text-slate-400">Fri</span></div>
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brand rounded-t-lg h-36"></div><span class="text-[10px] font-bold text-brand">Sat</span></div>
-            <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-brand/75 rounded-t-lg h-32"></div><span class="text-[10px] text-slate-500">Sun</span></div>
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Estimated Net Profit</div>
+            <div id="statProfit" class="font-display text-2xl font-extrabold text-emerald-600 mt-1">&#8377;1,21,625</div>
+            <div class="text-[11px] text-slate-500 mt-1">25.0% avg textile margin</div>
           </div>
-          <div class="mt-3 flex justify-between text-[11px] text-slate-500">
-            <span>Top Day: <strong class="text-ink">Saturday (&#8377;48,650)</strong></span>
-            <span>Avg Bill: <strong class="text-ink">&#8377;18,400</strong></span>
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pending Party Udhaar</div>
+            <div id="statUdhaar" class="font-display text-2xl font-extrabold text-rose-600 mt-1">&#8377;1,24,500</div>
+            <div class="text-[11px] text-slate-500 mt-1">3 parties due</div>
+          </div>
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Fabric Stock</div>
+            <div id="statMeters" class="font-display text-2xl font-extrabold text-royal mt-1">4,280 m</div>
+            <div id="statInvCount" class="text-[11px] text-amber-600 font-semibold mt-1">142 Invoices &bull; 1 Low Stock</div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 class="font-display font-bold text-sm text-ink">Recent Invoices</h2>
-            <span class="text-xs text-slate-500">Live updated</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 elevated-card p-6 rounded-xl">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display font-bold text-sm text-ink">Last 7 Days Sales</h2>
+              <span class="text-[11px] text-royal font-bold">&#8377;2,14,800</span>
+            </div>
+            <div class="h-44 flex items-end justify-between gap-2 pt-4 border-b border-slate-100 pb-2">
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-blue-100 rounded-t-md h-16"></div><span class="text-[10px] text-slate-400">Mon</span></div>
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-blue-100 rounded-t-md h-24"></div><span class="text-[10px] text-slate-400">Tue</span></div>
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-blue-100 rounded-t-md h-20"></div><span class="text-[10px] text-slate-400">Wed</span></div>
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-blue-100 rounded-t-md h-28"></div><span class="text-[10px] text-slate-400">Thu</span></div>
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-blue-100 rounded-t-md h-24"></div><span class="text-[10px] text-slate-400">Fri</span></div>
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-royal rounded-t-md h-36"></div><span class="text-[10px] font-bold text-royal">Sat</span></div>
+              <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full bg-blue-500 rounded-t-md h-32"></div><span class="text-[10px] text-slate-500">Sun</span></div>
+            </div>
+            <div class="mt-3 flex justify-between text-[11px] text-slate-500">
+              <span>Peak: <strong class="text-ink">Saturday (&#8377;48,650)</strong></span>
+              <span>Avg Bill: <strong class="text-ink">&#8377;18,400</strong></span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 elevated-card rounded-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="font-display font-bold text-sm text-ink">Recent Invoices</h2>
+              <button onclick="switchTab('bills', document.querySelectorAll('.nav-item')[1])" class="text-xs font-semibold text-royal hover:underline cursor-pointer">View All Bills &rarr;</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold">
+                  <tr>
+                    <th class="px-5 py-3">Invoice</th>
+                    <th class="px-5 py-3">Party</th>
+                    <th class="px-5 py-3">Meters</th>
+                    <th class="px-5 py-3">Amount</th>
+                    <th class="px-5 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentInvoicesBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BILLS & METER POS (Dribbble Filters + Table + Meter Bill Creator) -->
+      <section id="tab-bills" class="tab-panel hidden space-y-6">
+
+        <!-- Filter & Action Card (Dribbble Reference Style) -->
+        <div class="elevated-card p-5 rounded-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-ink">Billable Parties &amp; Invoices</span>
+              <button onclick="toggleNewBillBox()" class="px-4 py-1.5 rounded-md bg-royal text-white text-[11px] font-bold tracking-wide hover:bg-royalDark transition cursor-pointer">
+                + GENERATE NEW METER BILL
+              </button>
+            </div>
+            <button onclick="document.getElementById('filterGrid').classList.toggle('hidden')" class="text-xs font-semibold text-slate-500 hover:text-ink cursor-pointer">
+              Filters &#9662;
+            </button>
+          </div>
+
+          <div id="filterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Party / Client</label>
+              <input id="fParty" type="text" oninput="renderBillsTable()" placeholder="Search party name..." class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:border-royal" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Fabric Type</label>
+              <input id="fFabric" type="text" oninput="renderBillsTable()" placeholder="e.g. Linen, Wool, Velvet" class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:border-royal" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Payment Status</label>
+              <select id="fStatus" onchange="renderBillsTable()" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white focus:outline-none focus:border-royal">
+                <option value="all">All</option>
+                <option value="Paid">Paid (UPI / Cash)</option>
+                <option value="Credit">Credit (Udhaar)</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="renderBillsTable()" class="w-full py-2 rounded-lg bg-royal text-white font-bold text-xs hover:bg-royalDark transition cursor-pointer">SEARCH</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Meter Bill Creator -->
+        <div id="newBillBox" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 elevated-card p-6 rounded-xl space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <h2 class="font-display font-bold text-sm text-ink">Create Meter Bill (HSN 5407 / 5208)</h2>
+              <span class="text-[11px] font-semibold text-royal">Instant PDF &amp; WhatsApp Ready</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Customer / Party Name</label>
+                <input id="billCust" type="text" value="Sharma Boutique & Tailors" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-royal" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">WhatsApp Number</label>
+                <input id="billPhone" type="text" value="9811223344" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-royal" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Payment Mode</label>
+                <select id="billMode" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:border-royal">
+                  <option value="UPI / Paid">UPI / Paid</option>
+                  <option value="Cash / Paid">Cash / Paid</option>
+                  <option value="Credit (Udhaar)">Credit (Add to Party Khata)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500 mb-2">Quick-Tap Fabric:</div>
+              <div id="quickChips" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase text-slate-400 px-1 mb-1">
+                <div class="col-span-6">Fabric &amp; Variant</div>
+                <div class="col-span-3">Meters (m)</div>
+                <div class="col-span-3">Rate / m (&#8377;)</div>
+              </div>
+              <div id="billRows" class="space-y-2.5"></div>
+              <button onclick="addBillRow()" class="mt-3 text-xs font-bold text-royal hover:underline cursor-pointer">+ Add Another Fabric Line</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-ink text-white p-6 rounded-xl shadow-lg flex flex-col justify-between">
+            <div class="space-y-4">
+              <h2 class="font-display font-bold text-sm border-b border-white/10 pb-3">Invoice Summary</h2>
+              <div class="flex justify-between text-xs text-slate-300">
+                <span>Total Meters</span>
+                <span id="sumMeters" class="font-semibold text-white">0 m</span>
+              </div>
+              <div class="flex justify-between text-xs text-slate-300">
+                <span>Subtotal</span>
+                <span id="sumSub">&#8377;0</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>Discount (%)</span>
+                <input id="discIn" type="number" min="0" max="50" value="0" oninput="recalcBill()" class="w-16 px-2 py-1 rounded bg-white/10 border border-white/20 text-right text-xs text-white focus:outline-none" />
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-300">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="gstToggle" type="checkbox" checked onchange="recalcBill()" class="accent-royal" />
+                  <span><span id="gstRateLabel">5</span>% Textile GST</span>
+                </label>
+                <span id="sumGst">&#8377;0</span>
+              </div>
+              <div class="border-t border-white/15 pt-4 flex justify-between items-baseline">
+                <span class="text-sm font-semibold">Grand Total</span>
+                <span id="sumTotal" class="font-display text-2xl font-extrabold text-blue-300">&#8377;0</span>
+              </div>
+            </div>
+
+            <button onclick="generateBill()" class="mt-6 w-full py-3 rounded-lg bg-royal hover:bg-blue-600 text-white font-display text-xs font-bold transition cursor-pointer">
+              GENERATE PDF INVOICE &amp; SAVE
+            </button>
+          </div>
+        </div>
+
+        <!-- Elevated Invoices Data Table -->
+        <div class="elevated-card rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-5 py-3.5">Billable Party &amp; Invoice</th>
+                  <th class="px-5 py-3.5">Fabric &amp; Meters</th>
+                  <th class="px-5 py-3.5">Amount Due</th>
+                  <th class="px-5 py-3.5">Payment Mode</th>
+                  <th class="px-5 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="billsListBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INVENTORY (STOCK & VARIANTS) -->
+      <section id="tab-inventory" class="tab-panel hidden space-y-6">
+        <div class="elevated-card rounded-xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100">
+            <h2 class="font-display font-bold text-sm text-ink">Inventory — Stock &amp; Fabric Variants</h2>
+            <p class="text-[11px] text-slate-500">Track roll colors, widths (54"/60"), cost vs sale rate, and available meters.</p>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold">
                 <tr>
-                  <th class="px-5 py-3">Invoice #</th>
-                  <th class="px-5 py-3">Party</th>
-                  <th class="px-5 py-3">Meters / Items</th>
-                  <th class="px-5 py-3">Amount</th>
-                  <th class="px-5 py-3">Mode</th>
+                  <th class="px-5 py-3">Fabric &amp; Variant</th>
+                  <th class="px-5 py-3">Color / Width</th>
+                  <th class="px-5 py-3">Cost / m</th>
+                  <th class="px-5 py-3">Sale / m</th>
+                  <th class="px-5 py-3">Available Stock</th>
+                  <th class="px-5 py-3">Status</th>
+                  <th class="px-5 py-3 text-right">Restock</th>
                 </tr>
               </thead>
-              <tbody id="recentInvoicesBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="stockTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- TAB 2: NEW METER BILL -->
-    <section id="tab-billing" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <h2 class="font-display font-bold text-base text-ink">Customer &amp; Meter Billing</h2>
-            <span class="text-[11px] font-semibold text-slate-500">HSN 5407 / 5208 Textile Billing</span>
+      <!-- TAB 4: CUSTOMERS & PURCHASE HISTORY -->
+      <section id="tab-customers" class="tab-panel hidden space-y-6">
+        <div class="elevated-card rounded-xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100">
+            <h2 class="font-display font-bold text-sm text-ink">Customers &amp; Purchase History</h2>
+            <p class="text-[11px] text-slate-500">View past fabric purchases, pending udhaar, and send WhatsApp reminders.</p>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Customer / Party Name</label>
-              <input id="billCust" type="text" value="Sharma Boutique & Tailors" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-brand" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">WhatsApp Number</label>
-              <input id="billPhone" type="text" value="9811223344" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-brand" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Payment Mode</label>
-              <select id="billMode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-brand">
-                <option value="UPI / Paid">UPI / Paid</option>
-                <option value="Cash / Paid">Cash / Paid</option>
-                <option value="Credit (Udhaar)">Credit (Add to Party Khata)</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <div class="text-[11px] font-semibold text-slate-500 mb-2">Quick-Tap Fabric &amp; Variant:</div>
-            <div id="quickChips" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <div class="pt-1">
-            <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase text-slate-400 px-1 mb-1">
-              <div class="col-span-6">Fabric &amp; Variant</div>
-              <div class="col-span-3">Meters (m)</div>
-              <div class="col-span-3">Rate / Meter (&#8377;)</div>
-            </div>
-            <div id="billRows" class="space-y-2.5"></div>
-            <button onclick="addBillRow()" class="mt-3 text-xs font-bold text-brand hover:underline cursor-pointer">+ Add Another Fabric Line</button>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold">
+                <tr>
+                  <th class="px-5 py-3">Customer / Party</th>
+                  <th class="px-5 py-3">Phone</th>
+                  <th class="px-5 py-3">Total Billed</th>
+                  <th class="px-5 py-3">Pending Udhaar</th>
+                  <th class="px-5 py-3 text-right">History &amp; Payment</th>
+                </tr>
+              </thead>
+              <tbody id="crmTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
           </div>
         </div>
+      </section>
 
-        <div class="lg:col-span-4 bg-ink text-white p-6 rounded-2xl shadow-lg flex flex-col justify-between">
-          <div class="space-y-4">
-            <h2 class="font-display font-bold text-base border-b border-white/10 pb-3">Invoice Summary</h2>
-            <div class="flex justify-between text-xs text-slate-300">
-              <span>Total Meters</span>
-              <span id="sumMeters" class="font-semibold text-white">0 m</span>
-            </div>
-            <div class="flex justify-between text-xs text-slate-300">
-              <span>Subtotal</span>
-              <span id="sumSub">&#8377;0</span>
-            </div>
-            <div class="flex items-center justify-between text-xs text-slate-300">
-              <span>Discount (%)</span>
-              <input id="discIn" type="number" min="0" max="50" value="0" oninput="recalcBill()" class="w-16 px-2 py-1 rounded bg-white/10 border border-white/20 text-right text-xs text-white focus:outline-none" />
-            </div>
-            <div class="flex items-center justify-between text-xs text-slate-300">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input id="gstToggle" type="checkbox" checked onchange="recalcBill()" class="accent-brand" />
-                <span><span id="gstRateLabel">5</span>% Textile GST</span>
-              </label>
-              <span id="sumGst">&#8377;0</span>
-            </div>
-            <div class="border-t border-white/15 pt-4 flex justify-between items-baseline">
-              <span class="text-sm font-semibold">Grand Total</span>
-              <span id="sumTotal" class="font-display text-2xl font-extrabold text-indigo-300">&#8377;0</span>
-            </div>
+      <!-- TAB 5: SALES & PROFIT REPORTS -->
+      <section id="tab-reports" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-xs text-slate-500">Gross Sales (This Month)</div>
+            <div id="repRev" class="font-display text-2xl font-extrabold text-ink mt-1">&#8377;4,86,500</div>
           </div>
-
-          <div class="mt-6">
-            <button onclick="generateBill()" class="w-full py-3 rounded-xl bg-brand hover:bg-indigo-500 text-white font-display text-xs font-bold transition cursor-pointer">
-              Generate PDF Invoice &amp; Save
-            </button>
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-xs text-slate-500">Purchase / Fabric Cost</div>
+            <div id="repCost" class="font-display text-2xl font-extrabold text-slate-600 mt-1">&#8377;3,64,875</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: INVENTORY (STOCK & VARIANTS) -->
-    <section id="tab-inventory" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display font-bold text-sm text-ink">Inventory — Stock &amp; Fabric Variants</h2>
-            <p class="text-[11px] text-slate-500">Track roll colors, widths (54"/60"), cost vs sale rate, and available meters.</p>
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-xs text-slate-500">Net Profit (25% Margin)</div>
+            <div id="repProfit" class="font-display text-2xl font-extrabold text-emerald-600 mt-1">&#8377;1,21,625</div>
           </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold">
-              <tr>
-                <th class="px-5 py-3">Fabric &amp; Variant</th>
-                <th class="px-5 py-3">Color / Width</th>
-                <th class="px-5 py-3">Cost / m</th>
-                <th class="px-5 py-3">Sale / m</th>
-                <th class="px-5 py-3">Available Stock</th>
-                <th class="px-5 py-3">Status</th>
-                <th class="px-5 py-3 text-right">Restock</th>
-              </tr>
-            </thead>
-            <tbody id="stockTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CUSTOMERS & PURCHASE HISTORY -->
-    <section id="tab-customers" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100">
-          <h2 class="font-display font-bold text-sm text-ink">Customers &amp; Purchase History</h2>
-          <p class="text-[11px] text-slate-500">View every customer's past fabric purchases, total billed, pending udhaar, and send WhatsApp reminders.</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold">
-              <tr>
-                <th class="px-5 py-3">Customer / Party</th>
-                <th class="px-5 py-3">Phone</th>
-                <th class="px-5 py-3">Total Billed</th>
-                <th class="px-5 py-3">Pending Udhaar</th>
-                <th class="px-5 py-3 text-right">History &amp; Payment</th>
-              </tr>
-            </thead>
-            <tbody id="crmTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: SALES & PROFIT REPORTS -->
-    <section id="tab-reports" class="hidden space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs text-slate-500">Gross Sales (This Month)</div>
-          <div id="repRev" class="font-display text-2xl font-extrabold text-ink mt-1">&#8377;4,86,500</div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs text-slate-500">Purchase / Fabric Cost</div>
-          <div id="repCost" class="font-display text-2xl font-extrabold text-slate-600 mt-1">&#8377;3,64,875</div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs text-slate-500">Net Profit (25% Margin)</div>
-          <div id="repProfit" class="font-display text-2xl font-extrabold text-emerald-600 mt-1">&#8377;1,21,625</div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs text-slate-500">GST Collected (5%)</div>
-          <div id="repGst" class="font-display text-2xl font-extrabold text-brand mt-1">&#8377;23,166</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="font-display font-bold text-sm text-ink mb-4">Top-Selling Fabrics (By Revenue &amp; Profit)</h3>
-          <div class="space-y-4 text-xs">
-            <div>
-              <div class="flex justify-between mb-1"><span class="font-semibold">Italian Wool Suiting (620m sold)</span><span class="font-bold text-emerald-600">Profit: &#8377;55,800</span></div>
-              <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-brand h-2 rounded-full" style="width: 85%"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span class="font-semibold">Pure Linen 60" (740m sold)</span><span class="font-bold text-emerald-600">Profit: &#8377;37,000</span></div>
-              <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-brand h-2 rounded-full" style="width: 68%"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span class="font-semibold">Luxury Velvet Drapery (410m sold)</span><span class="font-bold text-emerald-600">Profit: &#8377;28,825</span></div>
-              <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-brand h-2 rounded-full" style="width: 52%"></div></div>
-            </div>
+          <div class="elevated-card p-5 rounded-xl">
+            <div class="text-xs text-slate-500">GST Collected (5%)</div>
+            <div id="repGst" class="font-display text-2xl font-extrabold text-royal mt-1">&#8377;23,157</div>
           </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="font-display font-bold text-sm text-ink mb-4">Payment Mode Split</h3>
-          <div class="space-y-3 text-xs">
-            <div class="flex items-center justify-between p-3 rounded-xl bg-emeraldSoft">
-              <span class="font-semibold text-emerald-900">UPI &amp; Bank Transfer</span>
-              <span class="font-bold text-emerald-700">&#8377;2,48,000 (51%)</span>
-            </div>
-            <div class="flex items-center justify-between p-3 rounded-xl bg-brandSoft">
-              <span class="font-semibold text-indigo-900">Cash Counter Sales</span>
-              <span class="font-bold text-brand">&#8377;1,14,000 (23%)</span>
-            </div>
-            <div class="flex items-center justify-between p-3 rounded-xl bg-roseSoft">
-              <span class="font-semibold text-rose-900">Party Credit (Udhaar)</span>
-              <span class="font-bold text-rose-700">&#8377;1,24,500 (26%)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: SETTINGS (GST, SHOP DETAILS, USERS) -->
-    <section id="tab-settings" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-display font-bold text-base text-ink border-b border-slate-100 pb-3">Shop &amp; GST Settings</h2>
-          <div class="space-y-3 text-xs">
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Business / Shop Name</label>
-              <input id="setShop" type="text" value="GROVER FABRIC" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">GSTIN Number</label>
-              <input id="setGstin" type="text" value="07AABCG1234F1Z5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-            </div>
-            <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="elevated-card p-6 rounded-xl">
+            <h3 class="font-display font-bold text-sm text-ink mb-4">Top-Selling Fabrics (By Profit)</h3>
+            <div class="space-y-4 text-xs">
               <div>
-                <label class="block font-semibold text-slate-600 mb-1">Default GST %</label>
-                <input id="setGstPct" type="number" value="5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
+                <div class="flex justify-between mb-1"><span class="font-semibold">Italian Wool Suiting (620m sold)</span><span class="font-bold text-emerald-600">Profit: &#8377;55,800</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-royal h-2 rounded-full" style="width: 85%"></div></div>
               </div>
               <div>
-                <label class="block font-semibold text-slate-600 mb-1">HSN Code</label>
-                <input id="setHsn" type="text" value="5407" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
+                <div class="flex justify-between mb-1"><span class="font-semibold">Pure Linen 60" (740m sold)</span><span class="font-bold text-emerald-600">Profit: &#8377;37,000</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-royal h-2 rounded-full" style="width: 68%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-semibold">Luxury Velvet Drapery (410m sold)</span><span class="font-bold text-emerald-600">Profit: &#8377;28,825</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-royal h-2 rounded-full" style="width: 52%"></div></div>
               </div>
             </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Shop Address &amp; Phone</label>
-              <input id="setAddr" type="text" value="Main Fabric Market, Delhi • +91 99531 11125" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-            </div>
-            <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-brand text-white font-bold hover:bg-indigo-700 transition cursor-pointer">
-              Save Shop &amp; GST Settings
-            </button>
-            <span id="setSavedMsg" class="hidden text-emerald-600 font-semibold ml-2">Saved!</span>
           </div>
-        </div>
 
-        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-display font-bold text-base text-ink border-b border-slate-100 pb-3">Staff &amp; User Access</h2>
-          <div class="space-y-3 text-xs">
-            <div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200">
-              <div>
-                <div class="font-bold text-ink">Mr. Grover (Owner)</div>
-                <div class="text-slate-500">Full Access: Reports, Profit, GST &amp; Delete Bills</div>
+          <div class="elevated-card p-6 rounded-xl">
+            <h3 class="font-display font-bold text-sm text-ink mb-4">Payment Mode Split</h3>
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-50">
+                <span class="font-semibold text-emerald-900">UPI &amp; Bank Transfer</span>
+                <span class="font-bold text-emerald-700">&#8377;2,48,000 (51%)</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-brandSoft text-brand font-bold text-[10px]">Admin</span>
-            </div>
-            <div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200">
-              <div>
-                <div class="font-bold text-ink">Counter Billing Staff 1</div>
-                <div class="text-slate-500">Create Bills, Print PDF &amp; WhatsApp Share</div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-blue-50">
+                <span class="font-semibold text-blue-900">Cash Counter Sales</span>
+                <span class="font-bold text-royal">&#8377;1,14,000 (23%)</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-emeraldSoft text-emerald-700 font-bold text-[10px]">Active</span>
-            </div>
-            <div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200">
-              <div>
-                <div class="font-bold text-ink">Godown / Stock Manager</div>
-                <div class="text-slate-500">Add Rolls, Update Meters &amp; Variants</div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-rose-50">
+                <span class="font-semibold text-rose-900">Party Credit (Udhaar)</span>
+                <span class="font-bold text-rose-700">&#8377;1,24,500 (26%)</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-emeraldSoft text-emerald-700 font-bold text-[10px]">Active</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <!-- TAB 6: SETTINGS (GST, SHOP DETAILS, USERS) -->
+      <section id="tab-settings" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 elevated-card p-6 rounded-xl space-y-4">
+            <h2 class="font-display font-bold text-sm text-ink border-b border-slate-100 pb-3">Shop &amp; GST Details</h2>
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Business / Shop Name</label>
+                <input id="setShop" type="text" value="Grover Fabric" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">GSTIN Number</label>
+                <input id="setGstin" type="text" value="07AABCG1234F1Z5" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Default GST %</label>
+                  <input id="setGstPct" type="number" value="5" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">HSN Code</label>
+                  <input id="setHsn" type="text" value="5407" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Shop Address &amp; Phone</label>
+                <input id="setAddr" type="text" value="Main Fabric Market, Delhi • +91 99531 11125" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200" />
+              </div>
+              <button onclick="saveSettings()" class="px-5 py-2.5 rounded-lg bg-royal text-white font-bold hover:bg-royalDark transition cursor-pointer">
+                Save Settings
+              </button>
+              <span id="setSavedMsg" class="hidden text-emerald-600 font-semibold ml-2">Saved!</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 elevated-card p-6 rounded-xl space-y-4">
+            <h2 class="font-display font-bold text-sm text-ink border-b border-slate-100 pb-3">Staff &amp; User Access</h2>
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between p-3.5 rounded-lg border border-slate-200">
+                <div>
+                  <div class="font-bold text-ink">Mr. Grover (Owner)</div>
+                  <div class="text-slate-500">Full Access: Profit Reports, GST &amp; Settings</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-blue-50 text-royal font-bold text-[10px]">Admin</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-lg border border-slate-200">
+                <div>
+                  <div class="font-bold text-ink">Counter Billing Staff 1</div>
+                  <div class="text-slate-500">Create Meter Bills, PDF &amp; WhatsApp Share</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">Active</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-lg border border-slate-200">
+                <div>
+                  <div class="font-bold text-ink">Godown / Stock Manager</div>
+                  <div class="text-slate-500">Add Rolls, Update Meters &amp; Variants</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- Customer Purchase History Modal -->
   <div id="historyModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div>
           <h3 id="histTitle" class="font-display font-bold text-base text-ink">Purchase History</h3>
@@ -437,14 +537,14 @@
 
   <!-- Printable & Downloadable PDF GST Invoice Modal -->
   <div id="invoiceModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
       <div class="flex items-start justify-between border-b border-slate-200 pb-4">
         <div>
-          <div id="invShopName" class="font-display font-extrabold text-lg text-ink">GROVER FABRIC</div>
+          <div id="invShopName" class="font-display font-extrabold text-lg text-ink">Grover Fabric</div>
           <div id="invTypeLabel" class="text-[11px] text-slate-500">GST Tax Invoice &bull; HSN: 5407 &bull; GSTIN: 07AABCG1234F1Z5</div>
         </div>
         <div class="text-right text-xs">
-          <div id="invNo" class="font-bold text-brand">INV-1043</div>
+          <div id="invNo" class="font-bold text-royal">INV-1043</div>
           <div id="invDate" class="text-slate-500">02 Dec 2026</div>
         </div>
       </div>
@@ -474,16 +574,16 @@
       </div>
 
       <div class="no-print flex flex-wrap gap-2.5 pt-2">
-        <button onclick="downloadPdfInvoice()" class="flex-1 py-2.5 rounded-xl bg-brand hover:bg-indigo-700 text-xs font-bold text-white cursor-pointer">Download PDF</button>
-        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-ink cursor-pointer">Print</button>
-        <a id="invWaLink" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-center text-xs font-bold text-white">WhatsApp Bill</a>
-        <button onclick="closeInvoice()" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Close</button>
+        <button onclick="downloadPdfInvoice()" class="flex-1 py-2.5 rounded-lg bg-royal hover:bg-royalDark text-xs font-bold text-white cursor-pointer">Download PDF</button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-ink cursor-pointer">Print</button>
+        <a id="invWaLink" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-center text-xs font-bold text-white">WhatsApp Bill</a>
+        <button onclick="closeInvoice()" class="px-3 py-2.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    const shopCfg = { name: 'GROVER FABRIC', gstin: '07AABCG1234F1Z5', gstPct: 5, hsn: '5407', addr: 'Main Fabric Market, Delhi • +91 99531 11125' };
+    const shopCfg = { name: 'Grover Fabric', gstin: '07AABCG1234F1Z5', gstPct: 5, hsn: '5407', addr: 'Main Fabric Market, Delhi • +91 99531 11125' };
 
     const fabrics = [
       { id: 'f1', name: 'Pure Linen 60"', variant: 'Ivory White • 60" Width', cost: 250, rate: 340, stock: 1240 },
@@ -511,42 +611,81 @@
     ];
 
     const invoices = [
-      { no: 'INV-1042', party: 'Royal Menswear Emporium', items: 'Italian Wool (35m)', total: 28665, mode: 'Credit (Udhaar)' },
-      { no: 'INV-1041', party: 'Kapoor Furnishing House', items: 'Velvet Drapery (40m)', total: 21840, mode: 'UPI / Paid' }
+      { no: 'INV-1042', party: 'Royal Menswear Emporium', items: 'Italian Wool Suiting (35m)', total: 28665, mode: 'Credit (Udhaar)' },
+      { no: 'INV-1041', party: 'Kapoor Furnishing House', items: 'Luxury Velvet Drapery (40m)', total: 21840, mode: 'UPI / Paid' },
+      { no: 'INV-1038', party: 'Sharma Boutique & Tailors', items: 'Pure Linen 60" (45m)', total: 16065, mode: 'Credit (Udhaar)' }
     ];
 
+    let todaySale = 48650;
     let monthlyRev = 486500;
     let monthlyCost = 364875;
     let totalInvCount = 142;
     let lastGeneratedInv = null;
 
     function switchTab(id, btn) {
-      ['dashboard', 'billing', 'inventory', 'customers', 'reports', 'settings'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      ['dashboard', 'bills', 'inventory', 'customers', 'reports', 'settings'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
       document.getElementById('tab-' + id).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.remove('active');
-        b.classList.add('text-slate-300');
-      });
-      if (btn) {
-        btn.classList.add('active');
-        btn.classList.remove('text-slate-300');
-      }
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
       const titles = {
-        dashboard: 'Sales, Revenue & Overview',
-        billing: 'Create New Meter Bill',
+        dashboard: 'Dashboard Overview',
+        bills: 'Bills & Meter POS',
         inventory: 'Inventory — Stock & Variants',
         customers: 'Customers & Purchase History',
         reports: 'Sales & Profit Reports',
         settings: 'Settings — GST, Shop & Users'
       };
-      document.getElementById('pageTitle').textContent = titles[id];
+      document.getElementById('breadcrumbTitle').textContent = titles[id];
+    }
+
+    function openNewBillScreen() {
+      switchTab('bills', document.querySelectorAll('.nav-item')[1]);
+      document.getElementById('newBillBox').classList.remove('hidden');
+    }
+
+    function toggleNewBillBox() {
+      document.getElementById('newBillBox').classList.toggle('hidden');
+    }
+
+    function onGlobalSearch() {
+      const q = document.getElementById('globalSearch').value.trim();
+      document.getElementById('fParty').value = q;
+      switchTab('bills', document.querySelectorAll('.nav-item')[1]);
+      renderBillsTable();
     }
 
     function renderQuickChips() {
       document.getElementById('quickChips').innerHTML = fabrics.map(f => `
-        <button onclick="addBillRow('${f.id}')" class="px-3 py-1.5 rounded-lg bg-brandSoft hover:bg-brand hover:text-white text-brand text-[11px] font-semibold transition cursor-pointer">
+        <button onclick="addBillRow('${f.id}')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-royal hover:text-white text-royal text-[11px] font-semibold transition cursor-pointer">
           + ${f.name} (₹${f.rate}/m)
         </button>
+      `).join('');
+    }
+
+    function renderBillsTable() {
+      const pQ = (document.getElementById('fParty')?.value || '').toLowerCase();
+      const fQ = (document.getElementById('fFabric')?.value || '').toLowerCase();
+      const sQ = document.getElementById('fStatus')?.value || 'all';
+      const filtered = invoices.filter(inv => {
+        if (pQ && !inv.party.toLowerCase().includes(pQ) && !inv.no.toLowerCase().includes(pQ)) return false;
+        if (fQ && !inv.items.toLowerCase().includes(fQ)) return false;
+        if (sQ === 'Paid' && inv.mode.includes('Credit')) return false;
+        if (sQ === 'Credit' && !inv.mode.includes('Credit')) return false;
+        return true;
+      });
+      document.getElementById('billsListBody').innerHTML = filtered.map(inv => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-5 py-3.5">
+            <div class="font-bold text-ink">${inv.party}</div>
+            <div class="text-[11px] text-royal font-semibold">${inv.no}</div>
+          </td>
+          <td class="px-5 py-3.5 text-slate-600">${inv.items}</td>
+          <td class="px-5 py-3.5 font-bold text-ink">₹${inv.total.toLocaleString('en-IN')}</td>
+          <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${inv.mode.includes('Credit') ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${inv.mode}</span></td>
+          <td class="px-5 py-3.5 text-right">
+            <a href="https://wa.me/?text=${encodeURIComponent(shopCfg.name + ' Invoice ' + inv.no + ' for ' + inv.party + ': ₹' + inv.total)}" target="_blank" class="px-3 py-1 rounded-md bg-blue-50 text-royal font-bold hover:bg-royal hover:text-white transition">WhatsApp</a>
+          </td>
+        </tr>
       `).join('');
     }
 
@@ -554,6 +693,7 @@
       const totalUdhaar = parties.reduce((a, b) => a + b.udhaar, 0);
       const totalMeters = fabrics.reduce((a, b) => a + b.stock, 0);
       const netProfit = monthlyRev - monthlyCost;
+      document.getElementById('topTodaySale').textContent = '₹' + todaySale.toLocaleString('en-IN');
       document.getElementById('statSale').textContent = '₹' + monthlyRev.toLocaleString('en-IN');
       document.getElementById('statProfit').textContent = '₹' + netProfit.toLocaleString('en-IN');
       document.getElementById('statUdhaar').textContent = '₹' + totalUdhaar.toLocaleString('en-IN');
@@ -567,11 +707,11 @@
 
       document.getElementById('recentInvoicesBody').innerHTML = invoices.slice(0, 5).map(inv => `
         <tr class="hover:bg-slate-50">
-          <td class="px-5 py-3 font-bold text-brand">${inv.no}</td>
+          <td class="px-5 py-3 font-bold text-royal">${inv.no}</td>
           <td class="px-5 py-3 font-semibold text-ink">${inv.party}</td>
           <td class="px-5 py-3 text-slate-600">${inv.items}</td>
           <td class="px-5 py-3 font-bold text-ink">₹${inv.total.toLocaleString('en-IN')}</td>
-          <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${inv.mode.includes('Credit') ? 'bg-roseSoft text-rose-700' : 'bg-emeraldSoft text-emerald-700'}">${inv.mode}</span></td>
+          <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${inv.mode.includes('Credit') ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${inv.mode}</span></td>
         </tr>
       `).join('');
 
@@ -584,8 +724,8 @@
           <td class="px-5 py-3.5 text-right space-x-1.5">
             <button onclick="openHistory(${i})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-ink hover:text-white text-ink font-bold transition cursor-pointer">History</button>
             ${p.udhaar > 0
-              ? `<button onclick="receivePayment(${i})" class="px-2.5 py-1.5 rounded-lg bg-brandSoft text-brand font-bold hover:bg-brand hover:text-white transition cursor-pointer">-₹5k Paid</button>
-                 <a href="https://wa.me/91${p.phone}?text=${encodeURIComponent('Hello ' + p.name + ', reminder from ' + shopCfg.name + ' regarding pending balance ₹' + p.udhaar.toLocaleString('en-IN') + '.')}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emeraldSoft text-emerald-700 font-bold hover:bg-emerald-600 hover:text-white transition">WhatsApp</a>`
+              ? `<button onclick="receivePayment(${i})" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-royal font-bold hover:bg-royal hover:text-white transition cursor-pointer">-₹5k Paid</button>
+                 <a href="https://wa.me/91${p.phone}?text=${encodeURIComponent('Hello ' + p.name + ', reminder from ' + shopCfg.name + ' regarding pending balance ₹' + p.udhaar.toLocaleString('en-IN') + '.')}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold hover:bg-emerald-600 hover:text-white transition">WhatsApp</a>`
               : `<span class="text-slate-400 text-[11px] pl-1">Settled</span>`}
           </td>
         </tr>
@@ -597,17 +737,19 @@
           <td class="px-5 py-3.5 text-slate-600">${f.variant}</td>
           <td class="px-5 py-3.5 text-slate-500">₹${f.cost} / m</td>
           <td class="px-5 py-3.5 font-bold text-ink">₹${f.rate} / m</td>
-          <td class="px-5 py-3.5 font-bold text-brand">${f.stock} m</td>
+          <td class="px-5 py-3.5 font-bold text-royal">${f.stock} m</td>
           <td class="px-5 py-3.5">
             ${f.stock < 200
-              ? `<span class="px-2.5 py-1 rounded-full bg-amberSoft text-amber-700 text-[10px] font-bold">Low Stock</span>`
-              : `<span class="px-2.5 py-1 rounded-full bg-emeraldSoft text-emerald-700 text-[10px] font-bold">In Stock</span>`}
+              ? `<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">Low Stock</span>`
+              : `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">In Stock</span>`}
           </td>
           <td class="px-5 py-3.5 text-right">
             <button onclick="addStock(${i})" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-ink hover:text-white text-xs font-semibold transition cursor-pointer">+ 100m Roll</button>
           </td>
         </tr>
       `).join('');
+
+      renderBillsTable();
     }
 
     function openHistory(idx) {
@@ -615,7 +757,7 @@
       document.getElementById('histTitle').textContent = p.name;
       document.getElementById('histSub').textContent = `Phone: ${p.phone} • Total Billed: ₹${p.billed.toLocaleString('en-IN')} • Pending: ₹${p.udhaar.toLocaleString('en-IN')}`;
       document.getElementById('histList').innerHTML = p.history.map(h => `
-        <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+        <div class="p-3 rounded-lg border border-slate-200 flex items-center justify-between">
           <div>
             <div class="font-bold text-ink">${h.inv} <span class="text-slate-400 font-normal">• ${h.date}</span></div>
             <div class="text-slate-600">${h.items}</div>
@@ -645,11 +787,11 @@
       div.className = 'grid grid-cols-12 gap-2 items-center bill-row';
       const selFabric = fabrics.find(f => f.id === fid) || fabrics[0];
       div.innerHTML = `
-        <select onchange="onFabricChange(this)" class="col-span-6 px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white">
+        <select onchange="onFabricChange(this)" class="col-span-6 px-3 py-2.5 rounded-lg border border-slate-200 text-xs bg-white">
           ${fabrics.map(f => `<option value="${f.id}" data-rate="${f.rate}" ${f.id === selFabric.id ? 'selected' : ''}>${f.name} (${f.variant.split('•')[0].trim()}) - ₹${f.rate}/m</option>`).join('')}
         </select>
-        <input type="number" min="1" value="20" oninput="recalcBill()" placeholder="Meters" class="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 text-xs qty-in" />
-        <input type="number" min="1" value="${selFabric.rate}" oninput="recalcBill()" placeholder="Rate" class="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 text-xs rate-in" />
+        <input type="number" min="1" value="20" oninput="recalcBill()" placeholder="Meters" class="col-span-3 px-3 py-2.5 rounded-lg border border-slate-200 text-xs qty-in" />
+        <input type="number" min="1" value="${selFabric.rate}" oninput="recalcBill()" placeholder="Rate" class="col-span-3 px-3 py-2.5 rounded-lg border border-slate-200 text-xs rate-in" />
       `;
       wrap.appendChild(div);
       recalcBill();
@@ -687,7 +829,7 @@
       const mode = document.getElementById('billMode').value;
       const isGst = document.getElementById('gstToggle').checked;
       const { sub, discAmt, gst, tot } = recalcBill();
-      const invNo = 'INV-' + (1043 + invoices.length - 2);
+      const invNo = 'INV-' + (1043 + invoices.length - 3);
 
       const itemsHtml = [];
       const itemSummary = [];
@@ -709,6 +851,7 @@
 
       lastGeneratedInv = { invNo, cust, mode, isGst, sub, discAmt, gst, tot, pdfRows };
       invoices.unshift({ no: invNo, party: cust, items: itemSummary.join(', '), total: tot, mode });
+      todaySale += tot;
       monthlyRev += tot;
       monthlyCost += billCost;
       totalInvCount += 1;
@@ -742,7 +885,7 @@
     }
 
     function saveSettings() {
-      shopCfg.name = document.getElementById('setShop').value.trim() || 'GROVER FABRIC';
+      shopCfg.name = document.getElementById('setShop').value.trim() || 'Grover Fabric';
       shopCfg.gstin = document.getElementById('setGstin').value.trim();
       shopCfg.gstPct = parseFloat(document.getElementById('setGstPct').value) || 5;
       shopCfg.hsn = document.getElementById('setHsn').value.trim() || '5407';
@@ -761,7 +904,7 @@
       const doc = new jsPDF();
       const d = lastGeneratedInv;
       doc.setFontSize(18);
-      doc.text(shopCfg.name, 14, 20);
+      doc.text(shopCfg.name.toUpperCase(), 14, 20);
       doc.setFontSize(9);
       doc.text(shopCfg.addr, 14, 26);
       doc.setFontSize(10);
@@ -797,7 +940,6 @@
 
     function closeInvoice() {
       document.getElementById('invoiceModal').classList.add('hidden');
-      switchTab('dashboard', document.querySelectorAll('.nav-btn')[0]);
     }
 
     renderQuickChips();

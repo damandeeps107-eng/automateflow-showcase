@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grover Fabric — Billing &amp; Party Khata CRM</title>
+  <title>Grover Fabric — Complete Billing, Meter Stock &amp; Party Khata CRM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -46,7 +47,7 @@
         <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center font-display font-extrabold text-lg">GF</div>
         <div>
           <div class="font-display font-bold text-sm tracking-wide">GROVER FABRIC</div>
-          <div class="text-[11px] text-slate-400">Billing &amp; Khata CRM</div>
+          <div class="text-[11px] text-slate-400">Meter Billing &amp; Khata CRM</div>
         </div>
       </div>
 
@@ -55,10 +56,10 @@
           <span>Dashboard</span>
         </button>
         <button onclick="switchTab('billing', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
-          <span>+ New GST Bill</span>
+          <span>+ New Meter Bill</span>
         </button>
         <button onclick="switchTab('crm', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
-          <span>Customers &amp; Khata</span>
+          <span>Party Khata &amp; Udhaar</span>
         </button>
         <button onclick="switchTab('stock', this)" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 text-left transition cursor-pointer">
           <span>Fabric Stock (Meters)</span>
@@ -67,8 +68,8 @@
     </div>
 
     <div class="hidden lg:block pt-6 border-t border-white/10 text-[11px] text-slate-400">
-      <div class="font-semibold text-white mb-1">Interactive Demo Mode</div>
-      <p>Try creating a bill, checking party udhaar, or sending a WhatsApp reminder.</p>
+      <div class="font-semibold text-white mb-1">Interactive Live Demo</div>
+      <p>Meters &times; Rate, 5% GST / Estimate toggle, 1-click PDF Invoice &amp; WhatsApp Bill Share.</p>
     </div>
   </aside>
 
@@ -78,11 +79,11 @@
     <!-- Top Bar -->
     <div class="no-print flex flex-wrap items-center justify-between gap-4 mb-7">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-brand">Live Cloud CRM Preview</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-brand">Grover Fabric &bull; Cloud Billing &amp; CRM</span>
         <h1 id="pageTitle" class="font-display text-2xl font-bold text-ink">Business Overview</h1>
       </div>
       <button onclick="switchTab('billing', document.querySelectorAll('.nav-btn')[1])" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-bold shadow-sm hover:bg-indigo-700 transition cursor-pointer">
-        + Create New Invoice
+        + Create New Meter Bill
       </button>
     </div>
 
@@ -92,29 +93,29 @@
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Today's Total Sale</div>
           <div id="statSale" class="font-display text-2xl font-extrabold text-ink mt-1">&#8377;48,650</div>
-          <div class="text-[11px] text-emerald-600 font-semibold mt-1">+18% vs yesterday</div>
+          <div class="text-[11px] text-emerald-600 font-semibold mt-1">Cash + UPI + Credit</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Pending Party Udhaar</div>
           <div id="statUdhaar" class="font-display text-2xl font-extrabold text-rose-600 mt-1">&#8377;1,24,500</div>
-          <div class="text-[11px] text-slate-500 mt-1">3 parties due this week</div>
+          <div class="text-[11px] text-slate-500 mt-1">1-click WhatsApp reminder</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Total Fabric Stock</div>
           <div id="statMeters" class="font-display text-2xl font-extrabold text-brand mt-1">4,280 m</div>
-          <div class="text-[11px] text-amber-600 font-semibold mt-1">1 fabric low on stock</div>
+          <div class="text-[11px] text-amber-600 font-semibold mt-1">Auto-deducts per bill</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Invoices This Month</div>
           <div id="statInvCount" class="font-display text-2xl font-extrabold text-ink mt-1">142</div>
-          <div class="text-[11px] text-slate-500 mt-1">GST Ready &amp; Synced</div>
+          <div class="text-[11px] text-slate-500 mt-1">GST &amp; Estimate Ready</div>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 class="font-display font-bold text-sm text-ink">Recent Invoices</h2>
-          <span class="text-xs text-slate-500">Auto-updates on new bill</span>
+          <span class="text-xs text-slate-500">Auto-updates when you create a bill</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
@@ -122,10 +123,10 @@
               <tr>
                 <th class="px-6 py-3">Invoice #</th>
                 <th class="px-6 py-3">Party / Customer</th>
-                <th class="px-6 py-3">Items</th>
+                <th class="px-6 py-3">Fabric &amp; Meters</th>
                 <th class="px-6 py-3">Amount</th>
                 <th class="px-6 py-3">Mode</th>
-                <th class="px-6 py-3 text-right">Action</th>
+                <th class="px-6 py-3 text-right">Share</th>
               </tr>
             </thead>
             <tbody id="recentInvoicesBody" class="divide-y divide-slate-100"></tbody>
@@ -134,11 +135,15 @@
       </div>
     </section>
 
-    <!-- TAB 2: NEW GST BILL -->
+    <!-- TAB 2: NEW METER BILL -->
     <section id="tab-billing" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-          <h2 class="font-display font-bold text-base text-ink border-b border-slate-100 pb-3">Customer &amp; Bill Details</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="font-display font-bold text-base text-ink">Customer &amp; Meter Billing</h2>
+            <span class="text-[11px] font-semibold text-slate-500">HSN 5407 / 5208 Textile Billing</span>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Customer / Party Name</label>
@@ -158,12 +163,20 @@
             </div>
           </div>
 
-          <div class="pt-2">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-display font-bold text-sm text-ink">Add Fabric Items (Meters &times; Rate)</h3>
-              <button onclick="addBillRow()" class="text-xs font-bold text-brand hover:underline cursor-pointer">+ Add Row</button>
+          <!-- Quick Tap Fabric Chips -->
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-2">Quick-Tap to Add Fabric:</div>
+            <div id="quickChips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pt-1">
+            <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase text-slate-400 px-1 mb-1">
+              <div class="col-span-6">Fabric Item</div>
+              <div class="col-span-3">Meters (m)</div>
+              <div class="col-span-3">Rate / Meter (&#8377;)</div>
             </div>
-            <div id="billRows" class="space-y-3"></div>
+            <div id="billRows" class="space-y-2.5"></div>
+            <button onclick="addBillRow()" class="mt-3 text-xs font-bold text-brand hover:underline cursor-pointer">+ Add Another Fabric Line</button>
           </div>
         </div>
 
@@ -172,13 +185,21 @@
           <div class="space-y-4">
             <h2 class="font-display font-bold text-base border-b border-white/10 pb-3">Invoice Summary</h2>
             <div class="flex justify-between text-xs text-slate-300">
+              <span>Total Meters</span>
+              <span id="sumMeters" class="font-semibold text-white">0 m</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-300">
               <span>Subtotal</span>
               <span id="sumSub">&#8377;0</span>
             </div>
             <div class="flex items-center justify-between text-xs text-slate-300">
+              <span>Discount (%)</span>
+              <input id="discIn" type="number" min="0" max="50" value="0" oninput="recalcBill()" class="w-16 px-2 py-1 rounded bg-white/10 border border-white/20 text-right text-xs text-white focus:outline-none" />
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-300">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input id="gstToggle" type="checkbox" checked onchange="recalcBill()" class="accent-brand" />
-                <span>Apply 5% Textile GST</span>
+                <span>5% Textile GST (CGST+SGST)</span>
               </label>
               <span id="sumGst">&#8377;0</span>
             </div>
@@ -190,7 +211,7 @@
 
           <div class="mt-6 space-y-2.5">
             <button onclick="generateBill()" class="w-full py-3 rounded-xl bg-brand hover:bg-indigo-500 text-white font-display text-xs font-bold transition cursor-pointer">
-              Generate GST Invoice &amp; Save
+              Generate PDF Invoice &amp; Save
             </button>
           </div>
         </div>
@@ -203,7 +224,7 @@
         <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-display font-bold text-sm text-ink">Party Khata &amp; Udhaar Tracker</h2>
-            <p class="text-[11px] text-slate-500">Track pending balances and send 1-click WhatsApp payment reminders.</p>
+            <p class="text-[11px] text-slate-500">Record partial payments or send 1-click WhatsApp payment reminders.</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -214,7 +235,7 @@
                 <th class="px-6 py-3">Phone</th>
                 <th class="px-6 py-3">Total Billed</th>
                 <th class="px-6 py-3">Pending Udhaar</th>
-                <th class="px-6 py-3 text-right">WhatsApp Reminder</th>
+                <th class="px-6 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody id="crmTableBody" class="divide-y divide-slate-100"></tbody>
@@ -229,7 +250,7 @@
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h2 class="font-display font-bold text-sm text-ink">Fabric Roll &amp; Meter Inventory</h2>
-            <p class="text-[11px] text-slate-500">Stock automatically deducts whenever a bill is generated.</p>
+            <p class="text-[11px] text-slate-500">Meters auto-deduct on every bill. Add new roll stock anytime.</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -239,8 +260,9 @@
                 <th class="px-6 py-3">Fabric Name</th>
                 <th class="px-6 py-3">Category</th>
                 <th class="px-6 py-3">Rate / Meter</th>
-                <th class="px-6 py-3">Available Stock</th>
+                <th class="px-6 py-3">Available Meters</th>
                 <th class="px-6 py-3">Status</th>
+                <th class="px-6 py-3 text-right">Quick Restock</th>
               </tr>
             </thead>
             <tbody id="stockTableBody" class="divide-y divide-slate-100"></tbody>
@@ -250,13 +272,13 @@
     </section>
   </main>
 
-  <!-- Printable GST Invoice Modal -->
+  <!-- Printable & Downloadable PDF GST Invoice Modal -->
   <div id="invoiceModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
       <div class="flex items-start justify-between border-b border-slate-200 pb-4">
         <div>
           <div class="font-display font-extrabold text-lg text-ink">GROVER FABRIC</div>
-          <div class="text-[11px] text-slate-500">Tax / Retail Invoice &bull; GSTIN: 07AABCG1234F1Z5</div>
+          <div id="invTypeLabel" class="text-[11px] text-slate-500">GST Tax Invoice &bull; HSN: 5407 &bull; GSTIN: 07AABCG1234F1Z5</div>
         </div>
         <div class="text-right text-xs">
           <div id="invNo" class="font-bold text-brand">INV-1043</div>
@@ -274,7 +296,7 @@
           <tr>
             <th class="py-2 text-left">Fabric</th>
             <th class="py-2 text-right">Meters</th>
-            <th class="py-2 text-right">Rate</th>
+            <th class="py-2 text-right">Rate/m</th>
             <th class="py-2 text-right">Amount</th>
           </tr>
         </thead>
@@ -283,14 +305,16 @@
 
       <div class="text-xs space-y-1 text-right">
         <div>Subtotal: <strong id="invSub"></strong></div>
-        <div>GST (5%): <strong id="invGst"></strong></div>
-        <div class="text-base font-display font-extrabold text-ink pt-1">Total: <span id="invTotal"></span></div>
+        <div id="invDiscRow" class="hidden">Discount: <strong id="invDisc"></strong></div>
+        <div>CGST (2.5%) + SGST (2.5%): <strong id="invGst"></strong></div>
+        <div class="text-base font-display font-extrabold text-ink pt-1">Grand Total: <span id="invTotal"></span></div>
       </div>
 
-      <div class="no-print flex flex-wrap gap-3 pt-2">
-        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-ink cursor-pointer">Print / Save PDF</button>
-        <a id="invWaLink" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-center text-xs font-bold text-white">Send Bill on WhatsApp</a>
-        <button onclick="closeInvoice()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Close</button>
+      <div class="no-print flex flex-wrap gap-2.5 pt-2">
+        <button onclick="downloadPdfInvoice()" class="flex-1 py-2.5 rounded-xl bg-brand hover:bg-indigo-700 text-xs font-bold text-white cursor-pointer">Download PDF</button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-ink cursor-pointer">Print</button>
+        <a id="invWaLink" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-center text-xs font-bold text-white">WhatsApp Bill</a>
+        <button onclick="closeInvoice()" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -299,7 +323,7 @@
     const fabrics = [
       { id: 'f1', name: 'Pure Linen 60" (Ivory)', cat: 'Shirting / Kurta', rate: 340, stock: 1240 },
       { id: 'f2', name: 'Italian Wool Suiting', cat: 'Suiting', rate: 780, stock: 620 },
-      { id: 'f3', name: 'Luxury Velvet Drapery', cat: 'Upholstery / Curtains', rate: 520, stock: 1680 },
+      { id: 'f3', name: 'Luxury Velvet Drapery', cat: 'Curtains / Upholstery', rate: 520, stock: 1680 },
       { id: 'f4', name: 'Giza Cotton Satin', cat: 'Premium Shirting', rate: 290, stock: 110 },
       { id: 'f5', name: 'Raw Silk Festive Weave', cat: 'Ethnic / Sherwani', rate: 640, stock: 630 }
     ];
@@ -318,6 +342,7 @@
 
     let todaySale = 48650;
     let totalInvCount = 142;
+    let lastGeneratedInv = null;
 
     function switchTab(id, btn) {
       ['dashboard', 'billing', 'crm', 'stock'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
@@ -330,8 +355,16 @@
         btn.classList.add('active');
         btn.classList.remove('text-slate-300');
       }
-      const titles = { dashboard: 'Business Overview', billing: 'Create New GST Bill', crm: 'Customers & Party Khata', stock: 'Fabric Roll Inventory' };
+      const titles = { dashboard: 'Business Overview', billing: 'Create New Meter Bill', crm: 'Customers & Party Khata', stock: 'Fabric Roll Inventory' };
       document.getElementById('pageTitle').textContent = titles[id];
+    }
+
+    function renderQuickChips() {
+      document.getElementById('quickChips').innerHTML = fabrics.map(f => `
+        <button onclick="addBillRow('${f.id}')" class="px-3 py-1.5 rounded-lg bg-brandSoft hover:bg-brand hover:text-white text-brand text-[11px] font-semibold transition cursor-pointer">
+          + ${f.name.split('(')[0].trim()} (₹${f.rate}/m)
+        </button>
+      `).join('');
     }
 
     function renderAll() {
@@ -349,25 +382,26 @@
           <td class="px-6 py-3.5 text-slate-600">${inv.items}</td>
           <td class="px-6 py-3.5 font-bold text-ink">₹${inv.total.toLocaleString('en-IN')}</td>
           <td class="px-6 py-3.5"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${inv.mode.includes('Credit') ? 'bg-roseSoft text-rose-700' : 'bg-emeraldSoft text-emerald-700'}">${inv.mode}</span></td>
-          <td class="px-6 py-3.5 text-right"><a href="https://wa.me/?text=${encodeURIComponent('Invoice ' + inv.no + ' for ' + inv.party + ': ₹' + inv.total)}" target="_blank" class="text-brand font-semibold hover:underline">Share</a></td>
+          <td class="px-6 py-3.5 text-right"><a href="https://wa.me/?text=${encodeURIComponent('Grover Fabric Invoice ' + inv.no + ' for ' + inv.party + ': ₹' + inv.total)}" target="_blank" class="text-brand font-semibold hover:underline">Share</a></td>
         </tr>
       `).join('');
 
-      document.getElementById('crmTableBody').innerHTML = parties.map(p => `
+      document.getElementById('crmTableBody').innerHTML = parties.map((p, i) => `
         <tr class="hover:bg-slate-50">
           <td class="px-6 py-3.5 font-semibold text-ink">${p.name}</td>
           <td class="px-6 py-3.5 text-slate-600">${p.phone}</td>
           <td class="px-6 py-3.5 font-medium">₹${p.billed.toLocaleString('en-IN')}</td>
           <td class="px-6 py-3.5 font-bold ${p.udhaar > 0 ? 'text-rose-600' : 'text-emerald-600'}">₹${p.udhaar.toLocaleString('en-IN')}</td>
-          <td class="px-6 py-3.5 text-right">
+          <td class="px-6 py-3.5 text-right space-x-2">
             ${p.udhaar > 0
-              ? `<a href="https://wa.me/91${p.phone}?text=${encodeURIComponent('Hello ' + p.name + ', gentle reminder from Grover Fabric regarding your pending balance of ₹' + p.udhaar.toLocaleString('en-IN') + '. Please share payment update.')}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emeraldSoft text-emerald-700 font-bold hover:bg-emerald-600 hover:text-white transition">Remind on WhatsApp</a>`
+              ? `<button onclick="receivePayment(${i})" class="px-2.5 py-1.5 rounded-lg bg-brandSoft text-brand font-bold hover:bg-brand hover:text-white transition cursor-pointer">- ₹5,000 Paid</button>
+                 <a href="https://wa.me/91${p.phone}?text=${encodeURIComponent('Hello ' + p.name + ', gentle reminder from Grover Fabric regarding your pending balance of ₹' + p.udhaar.toLocaleString('en-IN') + '. Please share payment update.')}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emeraldSoft text-emerald-700 font-bold hover:bg-emerald-600 hover:text-white transition">WhatsApp</a>`
               : `<span class="text-slate-400">Settled</span>`}
           </td>
         </tr>
       `).join('');
 
-      document.getElementById('stockTableBody').innerHTML = fabrics.map(f => `
+      document.getElementById('stockTableBody').innerHTML = fabrics.map((f, i) => `
         <tr class="hover:bg-slate-50">
           <td class="px-6 py-3.5 font-semibold text-ink">${f.name}</td>
           <td class="px-6 py-3.5 text-slate-600">${f.cat}</td>
@@ -378,20 +412,34 @@
               ? `<span class="px-2.5 py-1 rounded-full bg-amberSoft text-amber-700 text-[10px] font-bold">Low Stock</span>`
               : `<span class="px-2.5 py-1 rounded-full bg-emeraldSoft text-emerald-700 text-[10px] font-bold">In Stock</span>`}
           </td>
+          <td class="px-6 py-3.5 text-right">
+            <button onclick="addStock(${i})" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-ink hover:text-white text-xs font-semibold transition cursor-pointer">+ 100m Roll</button>
+          </td>
         </tr>
       `).join('');
     }
 
-    function addBillRow() {
+    function receivePayment(idx) {
+      parties[idx].udhaar = Math.max(0, parties[idx].udhaar - 5000);
+      renderAll();
+    }
+
+    function addStock(idx) {
+      fabrics[idx].stock += 100;
+      renderAll();
+    }
+
+    function addBillRow(fid) {
       const wrap = document.getElementById('billRows');
       const div = document.createElement('div');
       div.className = 'grid grid-cols-12 gap-2 items-center bill-row';
+      const selFabric = fabrics.find(f => f.id === fid) || fabrics[0];
       div.innerHTML = `
         <select onchange="onFabricChange(this)" class="col-span-6 px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white">
-          ${fabrics.map(f => `<option value="${f.id}" data-rate="${f.rate}">${f.name} (₹${f.rate}/m)</option>`).join('')}
+          ${fabrics.map(f => `<option value="${f.id}" data-rate="${f.rate}" ${f.id === selFabric.id ? 'selected' : ''}>${f.name} (₹${f.rate}/m)</option>`).join('')}
         </select>
         <input type="number" min="1" value="20" oninput="recalcBill()" placeholder="Meters" class="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 text-xs qty-in" />
-        <input type="number" min="1" value="${fabrics[0].rate}" oninput="recalcBill()" placeholder="Rate" class="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 text-xs rate-in" />
+        <input type="number" min="1" value="${selFabric.rate}" oninput="recalcBill()" placeholder="Rate" class="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 text-xs rate-in" />
       `;
       wrap.appendChild(div);
       recalcBill();
@@ -404,29 +452,36 @@
     }
 
     function recalcBill() {
-      let sub = 0;
+      let sub = 0, meters = 0;
       document.querySelectorAll('.bill-row').forEach(r => {
         const q = parseFloat(r.querySelector('.qty-in').value) || 0;
         const p = parseFloat(r.querySelector('.rate-in').value) || 0;
+        meters += q;
         sub += q * p;
       });
-      const gst = document.getElementById('gstToggle').checked ? Math.round(sub * 0.05) : 0;
-      const tot = sub + gst;
+      const discPct = parseFloat(document.getElementById('discIn').value) || 0;
+      const discAmt = Math.round(sub * (discPct / 100));
+      const taxable = sub - discAmt;
+      const gst = document.getElementById('gstToggle').checked ? Math.round(taxable * 0.05) : 0;
+      const tot = taxable + gst;
+      document.getElementById('sumMeters').textContent = meters + ' m';
       document.getElementById('sumSub').textContent = '₹' + sub.toLocaleString('en-IN');
       document.getElementById('sumGst').textContent = '₹' + gst.toLocaleString('en-IN');
       document.getElementById('sumTotal').textContent = '₹' + tot.toLocaleString('en-IN');
-      return { sub, gst, tot };
+      return { sub, discAmt, gst, tot, meters };
     }
 
     function generateBill() {
       const cust = document.getElementById('billCust').value.trim() || 'Walk-in Customer';
       const phone = document.getElementById('billPhone').value.replace(/\D/g, '');
       const mode = document.getElementById('billMode').value;
-      const { sub, gst, tot } = recalcBill();
+      const isGst = document.getElementById('gstToggle').checked;
+      const { sub, discAmt, gst, tot } = recalcBill();
       const invNo = 'INV-' + (1043 + invoices.length - 2);
 
       const itemsHtml = [];
       const itemSummary = [];
+      const pdfRows = [];
       document.querySelectorAll('.bill-row').forEach(r => {
         const sel = r.querySelector('select');
         const fid = sel.value;
@@ -436,10 +491,12 @@
         const amt = q * p;
         itemsHtml.push(`<tr><td class="py-2">${fname}</td><td class="py-2 text-right">${q}m</td><td class="py-2 text-right">₹${p}</td><td class="py-2 text-right font-semibold">₹${amt.toLocaleString('en-IN')}</td></tr>`);
         itemSummary.push(`${fname.split('(')[0].trim()} (${q}m)`);
+        pdfRows.push({ fname, q, p, amt });
         const fObj = fabrics.find(f => f.id === fid);
         if (fObj) fObj.stock = Math.max(0, fObj.stock - q);
       });
 
+      lastGeneratedInv = { invNo, cust, mode, isGst, sub, discAmt, gst, tot, pdfRows };
       invoices.unshift({ no: invNo, party: cust, items: itemSummary.join(', '), total: tot, mode });
       todaySale += tot;
       totalInvCount += 1;
@@ -450,18 +507,59 @@
         else parties.unshift({ name: cust, phone: phone || '9953111125', billed: tot, udhaar: tot });
       }
 
+      document.getElementById('invTypeLabel').textContent = isGst ? 'GST Tax Invoice • HSN: 5407 • GSTIN: 07AABCG1234F1Z5' : 'Retail Estimate / Challan • Non-GST';
       document.getElementById('invNo').textContent = invNo;
       document.getElementById('invCust').textContent = cust;
       document.getElementById('invMode').textContent = mode;
       document.getElementById('invItemsBody').innerHTML = itemsHtml.join('');
       document.getElementById('invSub').textContent = '₹' + sub.toLocaleString('en-IN');
+      document.getElementById('invDiscRow').classList.toggle('hidden', discAmt === 0);
+      document.getElementById('invDisc').textContent = '-₹' + discAmt.toLocaleString('en-IN');
       document.getElementById('invGst').textContent = '₹' + gst.toLocaleString('en-IN');
       document.getElementById('invTotal').textContent = '₹' + tot.toLocaleString('en-IN');
 
-      const waMsg = `Hello ${cust}, thank you for shopping at Grover Fabric! Your invoice ${invNo} total is ₹${tot.toLocaleString('en-IN')} (${mode}).`;
+      const waMsg = `Hello ${cust}, thank you for shopping at Grover Fabric!\nInvoice: ${invNo}\nItems: ${itemSummary.join(', ')}\nTotal: ₹${tot.toLocaleString('en-IN')} (${mode}).`;
       document.getElementById('invWaLink').href = `https://wa.me/91${phone}?text=${encodeURIComponent(waMsg)}`;
       document.getElementById('invoiceModal').classList.remove('hidden');
       renderAll();
+    }
+
+    function downloadPdfInvoice() {
+      if (!lastGeneratedInv || !window.jspdf) return window.print();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const d = lastGeneratedInv;
+      doc.setFontSize(18);
+      doc.text('GROVER FABRIC', 14, 20);
+      doc.setFontSize(10);
+      doc.text(d.isGst ? 'GST Tax Invoice | HSN: 5407 | GSTIN: 07AABCG1234F1Z5' : 'Retail Estimate / Meter Slip', 14, 27);
+      doc.text(`Invoice #: ${d.invNo}   |   Date: 02 Dec 2026`, 14, 34);
+      doc.text(`Billed To: ${d.cust}   |   Mode: ${d.mode}`, 14, 41);
+      doc.line(14, 45, 196, 45);
+      let y = 53;
+      doc.setFont(undefined, 'bold');
+      doc.text('Fabric Item', 14, y);
+      doc.text('Meters', 115, y);
+      doc.text('Rate/m', 145, y);
+      doc.text('Amount', 175, y);
+      doc.setFont(undefined, 'normal');
+      y += 8;
+      d.pdfRows.forEach(r => {
+        doc.text(r.fname, 14, y);
+        doc.text(`${r.q} m`, 115, y);
+        doc.text(`Rs.${r.p}`, 145, y);
+        doc.text(`Rs.${r.amt}`, 175, y);
+        y += 8;
+      });
+      doc.line(14, y, 196, y);
+      y += 8;
+      doc.text(`Subtotal: Rs.${d.sub}`, 145, y); y += 7;
+      if (d.discAmt > 0) { doc.text(`Discount: -Rs.${d.discAmt}`, 145, y); y += 7; }
+      doc.text(`GST (5%): Rs.${d.gst}`, 145, y); y += 8;
+      doc.setFont(undefined, 'bold');
+      doc.setFontSize(12);
+      doc.text(`Grand Total: Rs.${d.tot}`, 145, y);
+      doc.save(`${d.invNo}_${d.cust.replace(/\s+/g, '_')}.pdf`);
     }
 
     function closeInvoice() {
@@ -469,7 +567,8 @@
       switchTab('dashboard', document.querySelectorAll('.nav-btn')[0]);
     }
 
-    addBillRow();
+    renderQuickChips();
+    addBillRow('f1');
     renderAll();
   </script>
 </body>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samanta Level Next — Luxury Furniture Showroom | Homeland Mall, Kolkata</title>
+  <meta name="description" content="Samanta Level Next Kolkata — For Those Who Demand More Than Furniture. Luxury Sofas, Onyx Dining Sets, King-Size Beds &amp; 5-Door Wardrobes at 6th Floor, Merlin Homeland Mall, Bhowanipore." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#232220',
+            ivoryCream: '#FAF8F4',
+            champagne: '#EFEBE2',
+            burnishedGold: '#C59A3D',
+            taupeMuted: '#635E56'
+          },
+          fontFamily: {
+            serifDisplay: ['Cormorant Garamond', 'serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { margin: 0; padding: 0; background: #FAF8F4; color: #232220; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .typo-hero { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.55rem, 5vw, 4.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; }
+    .typo-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
+    .typo-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+
+    .min-header { background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(35, 34, 32, 0.08); transition: all 0.35s var(--ease); }
+    .min-header.scrolled { box-shadow: 0 10px 30px -14px rgba(35, 34, 32, 0.14); }
+
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s var(--ease), visibility 1s; }
+    .hero-slide.active { opacity: 1; visibility: visible; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 7.5s ease-out; }
+    .hero-slide.active .hero-img { transform: scale(1.07); }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { animation: heroFadeUp 0.8s var(--ease) 0.1s both; }
+    .anim-2 { animation: heroFadeUp 0.85s var(--ease) 0.25s both; }
+    .anim-3 { animation: heroFadeUp 0.85s var(--ease) 0.4s both; }
+    .anim-4 { animation: heroFadeUp 0.85s var(--ease) 0.55s both; }
+    .anim-5 { animation: heroFadeUp 0.85s var(--ease) 0.7s both; }
+
+    .ticker-wrap { display: inline-block; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+    .ticker-out { opacity: 0; transform: translateY(-6px); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .furn-card { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .furn-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -16px rgba(35, 34, 32, 0.14); }
+
+    .filter-tab { transition: all 0.25s var(--ease); cursor: pointer; }
+    .filter-tab.active { background: #232220; color: #FFFFFF; border-color: #232220; }
+
+    .btn-pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.8rem; border-radius: 9999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 0.3s var(--ease); cursor: pointer; }
+    .btn-pill:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-ivoryCream text-espresso antialiased">
+
+  <!-- Minimal High-Profile Header with Official Logo -->
+  <header id="mainNav" class="min-header fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3.5 shrink-0">
+        <img src="assets/samanta_level_logo.jpg" alt="Samanta Level Next Official Logo" class="h-12 w-12 object-cover rounded-lg border border-burnishedGold/40 shadow-sm" />
+        <div class="leading-tight">
+          <span class="block font-display text-sm sm:text-base font-extrabold tracking-[0.1em] uppercase text-espresso">Samanta Level Next</span>
+          <span class="block text-[10px] font-medium tracking-[0.12em] uppercase text-taupeMuted">Homeland Mall &bull; Bhowanipore, Kolkata</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold text-espresso/80">
+        <a href="#collections" class="hover:text-burnishedGold transition">Luxury Collections</a>
+        <a href="#experience" class="hover:text-burnishedGold transition">Bespoke Craft</a>
+        <a href="#showroom" class="hover:text-burnishedGold transition">Kolkata Showroom</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+919748899749" class="hidden md:inline-block text-xs font-semibold text-espresso hover:text-burnishedGold transition">+91 97488 99749</a>
+        <a href="#visit" class="px-5 py-2.5 rounded-full bg-espresso text-white text-xs font-semibold tracking-wide hover:bg-burnishedGold transition shadow-sm">
+          Book Showroom Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Animated Luxury Furniture Hero -->
+  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-espresso flex items-end pb-14 sm:pb-20 pt-32">
+    <div class="hero-slide active" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85" alt="Samanta Level Next — Luxury Living Room Furniture Kolkata" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(28,27,25,0.90) 0%, rgba(28,27,25,0.62) 55%, rgba(28,27,25,0.22) 100%);"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1800&q=85" alt="Statement Sofas & Marble Coffee Tables" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(28,27,25,0.90) 0%, rgba(28,27,25,0.62) 55%, rgba(28,27,25,0.22) 100%);"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1800&q=85" alt="King Size Beds & 5-Door Wardrobes" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(28,27,25,0.90) 0%, rgba(28,27,25,0.62) 55%, rgba(28,27,25,0.22) 100%);"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-2xl">
+        <div class="anim-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-burnishedGold/45 backdrop-blur-md mb-5">
+          <span class="w-2 h-2 rounded-full bg-burnishedGold animate-pulse"></span>
+          <span id="heroTicker" class="ticker-wrap text-[11px] font-bold tracking-[0.16em] uppercase text-burnishedGold">
+            6th Floor, Merlin Homeland Mall &bull; Bhowanipore, Kolkata
+          </span>
+        </div>
+
+        <h1 class="anim-2 typo-hero text-white mb-5">
+          For Those Who Demand More Than Furniture.
+        </h1>
+
+        <p class="anim-3 text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+          Kolkata's destination for statement <strong class="text-white">Luxury Sofas, Marble-Top Dining Collections, King-Size Beds &amp; 5-Door Wardrobes</strong> — curated under one roof at Homeland Mall.
+        </p>
+
+        <div class="anim-4 flex flex-wrap items-center gap-4 mb-10">
+          <a href="#collections" class="btn-pill bg-white text-espresso hover:bg-burnishedGold hover:text-white">
+            Explore Luxury Collections
+          </a>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20I%20would%20like%20to%20explore%20your%20luxury%20furniture%20collections%20and%20book%20a%20showroom%20visit." target="_blank" rel="noopener" class="btn-pill bg-white/10 text-white border border-white/30 backdrop-blur-md hover:bg-white/20">
+            WhatsApp Concierge
+          </a>
+        </div>
+
+        <div class="anim-5 grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-white/15">
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">6th Floor</div>
+            <div class="text-[11px] text-white/65">Merlin Homeland Mall</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">4 Zones</div>
+            <div class="text-[11px] text-white/65">Living, Dining, Bed, Wardrobe</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">Custom</div>
+            <div class="text-[11px] text-white/65">Fabric, Polish &amp; Sizing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex items-center gap-3">
+        <button onclick="setHeroSlide(0)" class="hero-dot h-1.5 w-10 rounded-full bg-white transition-all" aria-label="Slide 1"></button>
+        <button onclick="setHeroSlide(1)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 2"></button>
+        <button onclick="setHeroSlide(2)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Luxury Collections -->
+  <section id="collections" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="typo-eyebrow text-burnishedGold block mb-2.5">Curated Showroom</span>
+        <h2 class="typo-h2 text-espresso">Living, Dining, Bedroom &amp; Wardrobes</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterFurn('all', this)" class="filter-tab active px-4 py-2 rounded-full text-xs font-semibold border border-espresso/15 bg-white text-espresso">All Collections</button>
+        <button onclick="filterFurn('living', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-espresso/15 bg-white text-espresso">Living &amp; Sofas</button>
+        <button onclick="filterFurn('dining', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-espresso/15 bg-white text-espresso">Dining Sets</button>
+        <button onclick="filterFurn('bedroom', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-espresso/15 bg-white text-espresso">Bedroom &amp; Wardrobes</button>
+      </div>
+    </div>
+
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Card 1: Signature Lounge Sofas -->
+      <div class="furn-card bg-white rounded-2xl overflow-hidden border border-espresso/10" data-cat="living">
+        <div class="relative aspect-[4/3] overflow-hidden bg-champagne">
+          <img src="assets/samanta_cover.jpg" alt="Statement Luxury Sofa Suite" class="w-full h-full object-cover object-center" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-burnishedGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Showroom Signature</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-espresso">Statement Lounge Suites</h3>
+            <span class="font-display text-sm font-extrabold text-burnishedGold shrink-0">Bespoke Pricing</span>
+          </div>
+          <p class="text-xs text-taupeMuted leading-relaxed mb-4">Sculpted ivory &amp; champagne-gold sofa suites paired with marble-top center tables for grand Kolkata living rooms.</p>
+          <div class="flex items-center justify-between text-[11px] text-espresso/75 border-t border-espresso/8 pt-3 mb-4">
+            <span>Upholstery: <strong>Boucl&eacute; / Suede</strong></span>
+            <span>Frame: <strong>Seasoned Wood &amp; Brass</strong></span>
+          </div>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20please%20share%20details%20and%20pricing%20for%20Statement%20Lounge%20Sofa%20Suites." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-champagne hover:bg-espresso hover:text-white text-xs font-bold text-espresso transition">
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Modern Comfort Sofas -->
+      <div class="furn-card bg-white rounded-2xl overflow-hidden border border-espresso/10" data-cat="living">
+        <div class="relative aspect-[4/3] overflow-hidden bg-champagne">
+          <img src="assets/samanta_p1.jpg" alt="Luxury 3-Seater Comfort Sofa" class="w-full h-full object-cover object-center" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-burnishedGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Living Room</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-espresso">Plush Velvet &amp; Leather Sofas</h3>
+            <span class="font-display text-sm font-extrabold text-burnishedGold shrink-0">Custom Sizes</span>
+          </div>
+          <p class="text-xs text-taupeMuted leading-relaxed mb-4">Deep-cushioned 3-seater, L-shaped, and lounge sofas tailored with piping detail and brushed brass leg accents.</p>
+          <div class="flex items-center justify-between text-[11px] text-espresso/75 border-t border-espresso/8 pt-3 mb-4">
+            <span>Config: <strong>3+2 / L-Shape</strong></span>
+            <span>Warranty: <strong>Showroom Assured</strong></span>
+          </div>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20please%20share%20Plush%20Velvet%20and%20L-Shape%20Sofa%20options." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-champagne hover:bg-espresso hover:text-white text-xs font-bold text-espresso transition">
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Onyx & Gold-Inlay Dining -->
+      <div class="furn-card bg-white rounded-2xl overflow-hidden border border-espresso/10" data-cat="dining">
+        <div class="relative aspect-[4/3] overflow-hidden bg-champagne">
+          <img src="assets/samanta_p2.jpg" alt="Onyx & Brass Inlay Luxury Dining Table" class="w-full h-full object-cover object-center" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-burnishedGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Dining Collection</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-espresso">Onyx &amp; Gold-Inlay Dining</h3>
+            <span class="font-display text-sm font-extrabold text-burnishedGold shrink-0">6 / 8 Seater</span>
+          </div>
+          <p class="text-xs text-taupeMuted leading-relaxed mb-4">Mirror-gloss stone-top dining tables with geometric brass inlay, fluted pedestals, and curved veneer-back chairs.</p>
+          <div class="flex items-center justify-between text-[11px] text-espresso/75 border-t border-espresso/8 pt-3 mb-4">
+            <span>Top: <strong>Italian Onyx / Marble</strong></span>
+            <span>Chairs: <strong>Walnut &amp; Velvet</strong></span>
+          </div>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20please%20share%20Onyx%20and%20Marble%20Dining%20Table%20sets." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-champagne hover:bg-espresso hover:text-white text-xs font-bold text-espresso transition">
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4: Royal Veneer Dining Chairs & Consoles -->
+      <div class="furn-card bg-white rounded-2xl overflow-hidden border border-espresso/10" data-cat="dining">
+        <div class="relative aspect-[4/3] overflow-hidden bg-champagne">
+          <img src="assets/samanta_p3.jpg" alt="Royal Burl Veneer Dining Chairs & Sideboard" class="w-full h-full object-cover object-center" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-burnishedGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Artisan Detail</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-espresso">Burl Veneer Chairs &amp; Crockery</h3>
+            <span class="font-display text-sm font-extrabold text-burnishedGold shrink-0">Matching Sets</span>
+          </div>
+          <p class="text-xs text-taupeMuted leading-relaxed mb-4">Gold-motif burl-wood dining chairs paired with illuminated glass-door crockery units and statement wall mirrors.</p>
+          <div class="flex items-center justify-between text-[11px] text-espresso/75 border-t border-espresso/8 pt-3 mb-4">
+            <span>Finish: <strong>PU High-Gloss</strong></span>
+            <span>Add-on: <strong>LED Crockery Unit</strong></span>
+          </div>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20I%20am%20interested%20in%20your%20Dining%20Chairs%20and%20Crockery%20Units." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-champagne hover:bg-espresso hover:text-white text-xs font-bold text-espresso transition">
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 5: Complete Bedroom Suites -->
+      <div class="furn-card bg-white rounded-2xl overflow-hidden border border-espresso/10" data-cat="bedroom">
+        <div class="relative aspect-[4/3] overflow-hidden bg-champagne">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=85" alt="King Size Luxury Bed & Bedroom Suite" class="w-full h-full object-cover object-center" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-burnishedGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Complete Suite</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-espresso">King-Size Beds &amp; Side Tables</h3>
+            <span class="font-display text-sm font-extrabold text-burnishedGold shrink-0">Hydraulic Storage</span>
+          </div>
+          <p class="text-xs text-taupeMuted leading-relaxed mb-4">Tufted &amp; channel-stitched upholstered headboards with matching side tables and dressing consoles under one roof.</p>
+          <div class="flex items-center justify-between text-[11px] text-espresso/75 border-t border-espresso/8 pt-3 mb-4">
+            <span>Size: <strong>King / Queen</strong></span>
+            <span>Storage: <strong>Soft-Close / Hydraulic</strong></span>
+          </div>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20please%20share%20King%20Size%20Bed%20and%20Bedroom%20Set%20catalog." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-champagne hover:bg-espresso hover:text-white text-xs font-bold text-espresso transition">
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 6: 5-Door Wardrobes -->
+      <div class="furn-card bg-white rounded-2xl overflow-hidden border border-espresso/10" data-cat="bedroom">
+        <div class="relative aspect-[4/3] overflow-hidden bg-champagne">
+          <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=900&q=85" alt="5-Door Luxury Wardrobe & Dressing" class="w-full h-full object-cover object-center" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-burnishedGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">5-Door Wardrobe</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-espresso">5-Door Wardrobes &amp; Dressers</h3>
+            <span class="font-display text-sm font-extrabold text-burnishedGold shrink-0">Full Bedroom Combo</span>
+          </div>
+          <p class="text-xs text-taupeMuted leading-relaxed mb-4">Coordinated 5-door wardrobes, dressing tables &amp; matching side units crafted for effortless luxury and storage.</p>
+          <div class="flex items-center justify-between text-[11px] text-espresso/75 border-t border-espresso/8 pt-3 mb-4">
+            <span>Hardware: <strong>Soft-Close Hinges</strong></span>
+            <span>Finish: <strong>PU / Veneer / Glass</strong></span>
+          </div>
+          <a href="https://wa.me/919748899749?text=Hello%20Samanta%20Level%20Next%2C%20please%20share%205-Door%20Wardrobe%20and%20full%20bedroom%20combo%20details." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-champagne hover:bg-espresso hover:text-white text-xs font-bold text-espresso transition">
+            Enquire on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-20 bg-champagne border-y border-espresso/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-xl mb-12">
+        <span class="typo-eyebrow text-burnishedGold block mb-3">The Level Next Standard</span>
+        <h2 class="typo-h2 text-espresso">Crafted for Kolkata's Finest Homes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-7 rounded-2xl border border-espresso/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-burnishedGold">01 / Showroom Experience</span>
+          <h4 class="font-display text-lg font-bold text-espresso mt-2 mb-2">6th Floor, Homeland Mall</h4>
+          <p class="text-sm text-taupeMuted leading-relaxed">Walk through complete room settings in Bhowanipore — touch fabrics, onyx tops, and PU finishes in person.</p>
+        </div>
+        <div class="reveal bg-white p-7 rounded-2xl border border-espresso/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-burnishedGold">02 / Personalization</span>
+          <h4 class="font-display text-lg font-bold text-espresso mt-2 mb-2">Tailored to Your Home</h4>
+          <p class="text-sm text-taupeMuted leading-relaxed">Customize sofa dimensions, fabric shades, marble tops, and wardrobe configurations to match your interior palette.</p>
+        </div>
+        <div class="reveal bg-white p-7 rounded-2xl border border-espresso/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-burnishedGold">03 / Full Home Suites</span>
+          <h4 class="font-display text-lg font-bold text-espresso mt-2 mb-2">Everything Under One Roof</h4>
+          <p class="text-sm text-taupeMuted leading-relaxed">From statement living rooms to 5-door bedroom sets and sculptural d&eacute;cor — one cohesive design language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kolkata Showroom & Visit -->
+  <section id="showroom" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div id="visit" class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 bg-espresso text-white rounded-3xl p-8 sm:p-12 shadow-xl items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="typo-eyebrow text-burnishedGold block">Visit Our Showroom</span>
+        <h2 class="typo-h2 text-white">Samanta Level Next</h2>
+        <p class="text-sm text-white/75 leading-relaxed">
+          6th Floor, Merlin Homeland Mall, 18B Ashutosh Mukherjee Rd, Bhowanipore, Kolkata, West Bengal
+        </p>
+        <div class="pt-2 space-y-1.5 text-sm text-white/85">
+          <p><strong class="text-burnishedGold">Phone / WhatsApp:</strong> +91 97488 99749</p>
+          <p><strong class="text-burnishedGold">Email:</strong> samantalevelnext@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form onsubmit="sendWhatsAppVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="vName" type="text" required placeholder="Your Name" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-burnishedGold" />
+          <input id="vRoom" type="text" required placeholder="Looking For (e.g. Sofa, Dining, Bedroom Set)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-burnishedGold" />
+          <input id="vDay" type="text" placeholder="Preferred Visit Day / Time" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-burnishedGold" />
+          <button type="submit" class="px-6 py-3.5 rounded-xl bg-burnishedGold text-white font-display text-sm font-bold hover:bg-white hover:text-espresso transition cursor-pointer">
+            Book Private Showroom Visit &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-espresso/10 py-8 text-center text-xs text-taupeMuted">
+    <p>&copy; 2026 Samanta Level Next, Kolkata. 6th Floor, Merlin Homeland Mall &bull; +91 97488 99749</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    let curSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    function setHeroSlide(i) {
+      curSlide = i;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      dots.forEach((d, idx) => {
+        d.className = idx === i
+          ? 'hero-dot h-1.5 w-10 rounded-full bg-white transition-all'
+          : 'hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all';
+      });
+    }
+    setInterval(() => setHeroSlide((curSlide + 1) % slides.length), 5500);
+
+    const tickerLines = [
+      '6th Floor, Merlin Homeland Mall • Bhowanipore, Kolkata',
+      'Living • Dining • King-Size Beds • 5-Door Wardrobes',
+      'For Those Who Demand More Than Furniture'
+    ];
+    let tIdx = 0;
+    const tickerEl = document.getElementById('heroTicker');
+    setInterval(() => {
+      tickerEl.classList.add('ticker-out');
+      setTimeout(() => {
+        tIdx = (tIdx + 1) % tickerLines.length;
+        tickerEl.textContent = tickerLines[tIdx];
+        tickerEl.classList.remove('ticker-out');
+      }, 380);
+    }, 3600);
+
+    function filterFurn(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#catalogGrid > div').forEach(card => {
+        const cats = card.getAttribute('data-cat') || '';
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+      });
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    function sendWhatsAppVisit(e) {
+      e.preventDefault();
+      const name = document.getElementById('vName').value.trim();
+      const room = document.getElementById('vRoom').value.trim();
+      const day = document.getElementById('vDay').value.trim() || 'Flexible';
+      const msg = `Hello Samanta Level Next, I am ${name}. Looking for ${room} and would like to visit your Homeland Mall showroom (${day}).`;
+      window.open(`https://wa.me/919748899749?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

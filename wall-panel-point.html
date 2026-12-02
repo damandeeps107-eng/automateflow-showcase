@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wall Panel Point — WPC, PS Charcoal, Soffit Panels &amp; UV Marble Sheets | Surat</title>
+  <meta name="description" content="Wall Panel Point Surat — Direct Importer &amp; Wholesaler of WPC Panels, PS Charcoal Panels, Soffit Ceiling Panels, UV Marble Sheets &amp; PVC Panels. 500+ Designs starting ₹39/-." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121316',
+            warmIvory: '#FAF9F6',
+            panelSand: '#EFECE6',
+            teakGold: '#C59B5F',
+            slateText: '#555860'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { margin: 0; padding: 0; background: #FAF9F6; color: #121316; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .typo-hero { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.15rem, 4.3vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+    .typo-h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.75rem, 3vw, 2.55rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+    .typo-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+
+    .min-header { background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(18, 19, 22, 0.08); transition: all 0.35s var(--ease); }
+    .min-header.scrolled { box-shadow: 0 10px 30px -14px rgba(18, 19, 22, 0.14); }
+
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s var(--ease), visibility 1s; }
+    .hero-slide.active { opacity: 1; visibility: visible; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 7.5s ease-out; }
+    .hero-slide.active .hero-img { transform: scale(1.07); }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { animation: heroFadeUp 0.8s var(--ease) 0.1s both; }
+    .anim-2 { animation: heroFadeUp 0.85s var(--ease) 0.25s both; }
+    .anim-3 { animation: heroFadeUp 0.85s var(--ease) 0.4s both; }
+    .anim-4 { animation: heroFadeUp 0.85s var(--ease) 0.55s both; }
+    .anim-5 { animation: heroFadeUp 0.85s var(--ease) 0.7s both; }
+
+    .ticker-wrap { display: inline-block; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+    .ticker-out { opacity: 0; transform: translateY(-6px); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .panel-card { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .panel-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px rgba(18, 19, 22, 0.14); }
+
+    .filter-tab { transition: all 0.25s var(--ease); cursor: pointer; }
+    .filter-tab.active { background: #121316; color: #FFFFFF; border-color: #121316; }
+
+    .btn-pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.7rem; border-radius: 9999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 0.3s var(--ease); cursor: pointer; }
+    .btn-pill:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-warmIvory text-charcoal antialiased">
+
+  <!-- Minimal High-Profile Header with Official Logo -->
+  <header id="mainNav" class="min-header fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3.5 shrink-0">
+        <img src="assets/wall_panel_point_logo.jpg" alt="Wall Panel Point Official Logo" class="h-12 w-12 object-cover rounded-lg border border-teakGold/40 shadow-sm bg-black" />
+        <div class="leading-tight">
+          <span class="block font-display text-sm sm:text-base font-extrabold tracking-[0.08em] uppercase text-charcoal">Wall Panel Point</span>
+          <span class="block text-[10px] font-medium tracking-[0.12em] uppercase text-slateText">Surat &bull; WPC, Charcoal &amp; UV Sheets</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold text-charcoal/80">
+        <a href="#catalog" class="hover:text-teakGold transition">Panel Catalog &amp; Rates</a>
+        <a href="#buyers" class="hover:text-teakGold transition">Designers &amp; Dealers</a>
+        <a href="#godown" class="hover:text-teakGold transition">Surat Godown</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+917802808079" class="hidden md:inline-block text-xs font-semibold text-charcoal hover:text-teakGold transition">+91 78028 08079</a>
+        <a href="#quote" class="px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-semibold tracking-wide hover:bg-teakGold transition shadow-sm">
+          Get Wholesale Catalog
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Animated Hero -->
+  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-charcoal flex items-end pb-14 sm:pb-20 pt-32">
+    <div class="hero-slide active" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1600&q=85" alt="Luxury Living Room with Wood Wall Panels & Marble Wall" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(18,19,22,0.92) 0%, rgba(18,19,22,0.65) 55%, rgba(18,19,22,0.28) 100%);"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85" alt="Modern Decorative Wall Panels & Custom TV Unit" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(18,19,22,0.92) 0%, rgba(18,19,22,0.65) 55%, rgba(18,19,22,0.28) 100%);"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1757524503555-b62633f47670?auto=format&fit=crop&w=1600&q=85" alt="Soffit Ceiling Panels & Architectural Interior Wall" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(18,19,22,0.92) 0%, rgba(18,19,22,0.65) 55%, rgba(18,19,22,0.28) 100%);"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-2xl">
+        <div class="anim-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-teakGold/40 backdrop-blur-md mb-5">
+          <span class="w-2 h-2 rounded-full bg-teakGold animate-pulse"></span>
+          <span id="heroTicker" class="ticker-wrap text-[11px] font-bold tracking-[0.15em] uppercase text-teakGold">
+            500+ Latest Designs Starting &#8377;39/- &bull; Direct Importer Surat
+          </span>
+        </div>
+
+        <h1 class="anim-2 typo-hero text-white mb-5">
+          Luxury WPC, Charcoal &amp; UV Marble Wall Panels at Wholesale Rates.
+        </h1>
+
+        <p class="anim-3 text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+          Direct importer &amp; wholesaler in Surat for <strong class="text-white">WPC Louvers, PS Charcoal Panels, Soffit Ceilings, UV Marble Sheets</strong> &amp; custom TV media walls — up to <strong class="text-white">40%–50% off market price</strong>.
+        </p>
+
+        <div class="anim-4 flex flex-wrap items-center gap-4 mb-10">
+          <a href="#catalog" class="btn-pill bg-white text-charcoal hover:bg-teakGold hover:text-white">
+            Explore 500+ Panel Designs
+          </a>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20please%20share%20your%20latest%20WPC%2C%20Charcoal%20and%20UV%20Marble%20Sheet%20wholesale%20catalog." target="_blank" rel="noopener" class="btn-pill bg-white/10 text-white border border-white/30 backdrop-blur-md hover:bg-white/20">
+            WhatsApp PDF Catalog
+          </a>
+        </div>
+
+        <div class="anim-5 grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-white/15">
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">&#8377;39+</div>
+            <div class="text-[11px] text-white/65">Panels Starting Rate</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">500+</div>
+            <div class="text-[11px] text-white/65">Ready Stock Designs</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">40–50%</div>
+            <div class="text-[11px] text-white/65">Direct Importer Savings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex items-center gap-3">
+        <button onclick="setHeroSlide(0)" class="hero-dot h-1.5 w-10 rounded-full bg-white transition-all" aria-label="Slide 1"></button>
+        <button onclick="setHeroSlide(1)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 2"></button>
+        <button onclick="setHeroSlide(2)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product & Price Catalog -->
+  <section id="catalog" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="typo-eyebrow text-teakGold block mb-2.5">Direct Importer Catalog</span>
+        <h2 class="typo-h2 text-charcoal">Interior Decorative Panels &amp; Indicative Rates</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterPanels('all', this)" class="filter-tab active px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 bg-white text-charcoal">All Products</button>
+        <button onclick="filterPanels('wpc', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 bg-white text-charcoal">WPC &amp; Soffit</button>
+        <button onclick="filterPanels('charcoal', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 bg-white text-charcoal">PS Charcoal</button>
+        <button onclick="filterPanels('uv', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 bg-white text-charcoal">UV Marble &amp; PVC</button>
+      </div>
+    </div>
+
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="panel-card bg-white rounded-2xl overflow-hidden border border-charcoal/10" data-cat="wpc">
+        <div class="relative aspect-[16/10] overflow-hidden bg-panelSand">
+          <img src="https://images.unsplash.com/photo-1543751416-705d3e34d02a?auto=format&fit=crop&w=900&q=85" alt="WPC Fluted Louver Wall Panels" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 text-teakGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Bestseller</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-charcoal">WPC Fluted Louver Panels</h3>
+            <span class="font-display text-sm font-extrabold text-teakGold shrink-0">&#8377;180 – &#8377;340 / pc</span>
+          </div>
+          <p class="text-xs text-slateText leading-relaxed mb-4">Waterproof, termite-proof wooden fluted louvers ideal for TV units, sofa walls, bedrooms &amp; office receptions.</p>
+          <div class="flex items-center justify-between text-[11px] text-charcoal/75 border-t border-charcoal/8 pt-3 mb-4">
+            <span>Size: <strong>9.5 ft &times; 6 in</strong></span>
+            <span>Finish: <strong>Teak / Walnut / Oak</strong></span>
+          </div>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20please%20share%20WPC%20Fluted%20Louver%20Panel%20designs%20and%20rates." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-panelSand hover:bg-charcoal hover:text-white text-xs font-bold text-charcoal transition">
+            Get Designs on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-card bg-white rounded-2xl overflow-hidden border border-charcoal/10" data-cat="charcoal">
+        <div class="relative aspect-[16/10] overflow-hidden bg-charcoal">
+          <img src="https://images.unsplash.com/photo-1550053808-52a75a05955d?auto=format&fit=crop&w=900&q=85" alt="PS Charcoal Decorative Panels" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 text-teakGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Luxury Series</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-charcoal">PS Charcoal Panels</h3>
+            <span class="font-display text-sm font-extrabold text-teakGold shrink-0">&#8377;240 – &#8377;480 / pc</span>
+          </div>
+          <p class="text-xs text-slateText leading-relaxed mb-4">Metallic, matte, and fluted charcoal designer panels for high-end living rooms, wardrobes, and executive cabins.</p>
+          <div class="flex items-center justify-between text-[11px] text-charcoal/75 border-t border-charcoal/8 pt-3 mb-4">
+            <span>Size: <strong>8 ft &times; 1 ft / 5 in</strong></span>
+            <span>Finish: <strong>Matte / Metallic</strong></span>
+          </div>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20please%20share%20PS%20Charcoal%20Panel%20catalog." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-panelSand hover:bg-charcoal hover:text-white text-xs font-bold text-charcoal transition">
+            Get Designs on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-card bg-white rounded-2xl overflow-hidden border border-charcoal/10" data-cat="uv">
+        <div class="relative aspect-[16/10] overflow-hidden bg-panelSand">
+          <img src="https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?auto=format&fit=crop&w=900&q=85" alt="UV Marble Sheets 8x4 ft" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 text-teakGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">8&times;4 ft Sheet</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-charcoal">UV Marble Sheets</h3>
+            <span class="font-display text-sm font-extrabold text-teakGold shrink-0">&#8377;850 – &#8377;1,450 / sheet</span>
+          </div>
+          <p class="text-xs text-slateText leading-relaxed mb-4">High-gloss Italian marble-look PVC UV sheets for fast, dust-free TV media walls, lobbies, and bathrooms.</p>
+          <div class="flex items-center justify-between text-[11px] text-charcoal/75 border-t border-charcoal/8 pt-3 mb-4">
+            <span>Size: <strong>8 ft &times; 4 ft</strong></span>
+            <span>Thickness: <strong>3mm High-Gloss</strong></span>
+          </div>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20please%20share%20UV%20Marble%20Sheet%20designs%20and%20wholesale%20rates." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-panelSand hover:bg-charcoal hover:text-white text-xs font-bold text-charcoal transition">
+            Get Designs on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-card bg-white rounded-2xl overflow-hidden border border-charcoal/10" data-cat="wpc">
+        <div class="relative aspect-[16/10] overflow-hidden bg-panelSand">
+          <img src="https://images.unsplash.com/photo-1757524503555-b62633f47670?auto=format&fit=crop&w=900&q=85" alt="Soffit Ceiling Panels" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 text-teakGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Zero Maintenance</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-charcoal">Soffit Ceiling Panels</h3>
+            <span class="font-display text-sm font-extrabold text-teakGold shrink-0">&#8377;145 – &#8377;260 / pc</span>
+          </div>
+          <p class="text-xs text-slateText leading-relaxed mb-4">Rich wood-like ceiling elegance with zero maintenance — engineered for living room ceilings, porches &amp; exteriors.</p>
+          <div class="flex items-center justify-between text-[11px] text-charcoal/75 border-t border-charcoal/8 pt-3 mb-4">
+            <span>Length: <strong>9.5 ft / 10 ft</strong></span>
+            <span>Use: <strong>Interior &amp; Porch Ceiling</strong></span>
+          </div>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20please%20share%20Soffit%20Ceiling%20Panel%20designs." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-panelSand hover:bg-charcoal hover:text-white text-xs font-bold text-charcoal transition">
+            Get Designs on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-card bg-white rounded-2xl overflow-hidden border border-charcoal/10" data-cat="uv">
+        <div class="relative aspect-[16/10] overflow-hidden bg-panelSand">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" alt="PVC Wall Panels Starting 39" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 text-teakGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Starting &#8377;39/-</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-charcoal">PVC Wall &amp; Ceiling Panels</h3>
+            <span class="font-display text-sm font-extrabold text-teakGold shrink-0">&#8377;39+ / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateText leading-relaxed mb-4">500+ ready designs in wood, marble, and solid textures — quick interlocking installation for homes &amp; shops.</p>
+          <div class="flex items-center justify-between text-[11px] text-charcoal/75 border-t border-charcoal/8 pt-3 mb-4">
+            <span>Stock: <strong>500+ Shades</strong></span>
+            <span>Benefit: <strong>Damp-Proof &amp; Fast Fit</strong></span>
+          </div>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20please%20share%20PVC%20Panel%20designs%20starting%20Rs.39." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-panelSand hover:bg-charcoal hover:text-white text-xs font-bold text-charcoal transition">
+            Get Designs on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-card bg-white rounded-2xl overflow-hidden border border-charcoal/10" data-cat="wpc charcoal uv">
+        <div class="relative aspect-[16/10] overflow-hidden bg-panelSand">
+          <img src="https://images.unsplash.com/photo-1633604712918-6ab1173d0ecd?auto=format&fit=crop&w=900&q=85" alt="Custom TV Media Wall & Backdrop Combo" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 text-teakGold text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">Custom TV Units</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-charcoal">Custom TV Media Wall Sets</h3>
+            <span class="font-display text-sm font-extrabold text-teakGold shrink-0">Combo Wholesale</span>
+          </div>
+          <p class="text-xs text-slateText leading-relaxed mb-4">Complete media wall combos pairing WPC louvers, UV Marble Sheets &amp; custom TV stands tailored to your wall size.</p>
+          <div class="flex items-center justify-between text-[11px] text-charcoal/75 border-t border-charcoal/8 pt-3 mb-4">
+            <span>Combo: <strong>WPC + UV + Charcoal</strong></span>
+            <span>Ideal For: <strong>Homes &amp; Offices</strong></span>
+          </div>
+          <a href="https://wa.me/917802808079?text=Hello%20Wall%20Panel%20Point%2C%20I%20want%20a%20custom%20TV%20media%20wall%20panel%20quote." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-panelSand hover:bg-charcoal hover:text-white text-xs font-bold text-charcoal transition">
+            Get Combo Quote on WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buyers Section -->
+  <section id="buyers" class="py-20 bg-panelSand border-y border-charcoal/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-xl mb-12">
+        <span class="typo-eyebrow text-teakGold block mb-3">Why Wall Panel Point</span>
+        <h2 class="typo-h2 text-charcoal">Direct Importer Advantage in Surat</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-7 rounded-2xl border border-charcoal/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-teakGold">Interior Designers</span>
+          <h4 class="font-display text-lg font-bold text-charcoal mt-2 mb-2">500+ Curated Shades Ready</h4>
+          <p class="text-sm text-slateText leading-relaxed">Matched WPC louvers, charcoal trims &amp; UV marble sheets in ready godown stock for fast site handovers.</p>
+        </div>
+        <div class="reveal bg-white p-7 rounded-2xl border border-charcoal/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-teakGold">Dealers &amp; Contractors</span>
+          <h4 class="font-display text-lg font-bold text-charcoal mt-2 mb-2">40%–50% Below Market Rates</h4>
+          <p class="text-sm text-slateText leading-relaxed">Direct importer pricing from our Yogichowk godown with consistent box/sheet quality and bulk availability.</p>
+        </div>
+        <div class="reveal bg-white p-7 rounded-2xl border border-charcoal/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-teakGold">Homeowners</span>
+          <h4 class="font-display text-lg font-bold text-charcoal mt-2 mb-2">TV Units, Bedrooms &amp; Ceilings</h4>
+          <p class="text-sm text-slateText leading-relaxed">Transform any wall in hours with zero dust, termite resistance, and luxury wood/marble finishes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Surat Godown & Quote -->
+  <section id="godown" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div id="quote" class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 bg-charcoal text-white rounded-3xl p-8 sm:p-12 shadow-xl items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="typo-eyebrow text-teakGold block">Visit Surat Godown</span>
+        <h2 class="typo-h2 text-white">Wall Panel Point</h2>
+        <p class="text-sm text-white/75 leading-relaxed">
+          Godown No. 16/17, Radhey Campus, Nr. Setubhandh Hills, Savaliya Circle, Yogichowk, Mansarovar Road, Surat, Gujarat 395010
+        </p>
+        <div class="pt-2 space-y-1.5 text-sm text-white/85">
+          <p><strong class="text-teakGold">WhatsApp / Call:</strong> +91 78028 08079 | +91 90165 33330</p>
+          <p><strong class="text-teakGold">Email:</strong> wallpanelpoint@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form onsubmit="sendWhatsAppQuote(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="qName" type="text" required placeholder="Your Name / Studio / Firm" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-teakGold" />
+          <input id="qType" type="text" required placeholder="Product (e.g. WPC Louvers, UV Sheet, Soffit)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-teakGold" />
+          <input id="qArea" type="text" placeholder="Wall Size / Qty (e.g. 12x10 ft / 50 Panels)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-teakGold" />
+          <button type="submit" class="px-6 py-3.5 rounded-xl bg-teakGold text-white font-display text-sm font-bold hover:bg-white hover:text-charcoal transition cursor-pointer">
+            Get Wholesale Rate on WhatsApp &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-charcoal/10 py-8 text-center text-xs text-slateText">
+    <p>&copy; 2026 Wall Panel Point, Surat. Direct Importer &amp; Wholesaler of WPC, Charcoal, Soffit &amp; UV Marble Panels &bull; +91 78028 08079</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    let curSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    function setHeroSlide(i) {
+      curSlide = i;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      dots.forEach((d, idx) => {
+        d.className = idx === i
+          ? 'hero-dot h-1.5 w-10 rounded-full bg-white transition-all'
+          : 'hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all';
+      });
+    }
+    setInterval(() => setHeroSlide((curSlide + 1) % slides.length), 5500);
+
+    const tickerLines = [
+      '500+ Latest Designs Starting ₹39/- • Direct Importer Surat',
+      'WPC Louvers • PS Charcoal • Soffit Ceiling Panels',
+      'UV Marble Sheets • Up to 40%–50% OFF Market Price'
+    ];
+    let tIdx = 0;
+    const tickerEl = document.getElementById('heroTicker');
+    setInterval(() => {
+      tickerEl.classList.add('ticker-out');
+      setTimeout(() => {
+        tIdx = (tIdx + 1) % tickerLines.length;
+        tickerEl.textContent = tickerLines[tIdx];
+        tickerEl.classList.remove('ticker-out');
+      }, 380);
+    }, 3600);
+
+    function filterPanels(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#catalogGrid > div').forEach(card => {
+        const cats = card.getAttribute('data-cat') || '';
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+      });
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    function sendWhatsAppQuote(e) {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const req = document.getElementById('qType').value.trim();
+      const area = document.getElementById('qArea').value.trim() || 'Not specified';
+      const msg = `Hello Wall Panel Point, I am ${name}. Requirement: ${req} (Qty/Size: ${area}). Please share catalog PDF and wholesale rates.`;
+      window.open(`https://wa.me/917802808079?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -86,92 +86,79 @@
     </div>
   </header>
 
-  <!-- Balanced, Properly Aligned Architectural Hero Section -->
-  <section id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 bg-stone">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Editorial Copy -->
-      <div class="lg:col-span-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-lpNavy/10 text-[11px] font-bold tracking-[0.16em] uppercase text-lpRed mb-6 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-lpRed"></span>
+  <!-- Full-Width Animated Background Hero Section -->
+  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-lpNavy flex items-end pb-16 sm:pb-24 pt-36">
+    <!-- Animated Ken Burns Background Slides -->
+    <div class="hero-slide active" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=85" alt="12mm Glass Office Partitions & Acoustic Ceilings" class="hero-img" />
+      <div class="absolute inset-0 bg-gradient-to-r from-lpNavy/90 via-lpNavy/65 to-lpNavy/30"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85" alt="Aluminium Windows, Doors & Pergola Roofing" class="hero-img" />
+      <div class="absolute inset-0 bg-gradient-to-r from-lpNavy/90 via-lpNavy/65 to-lpNavy/30"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1800&q=85" alt="PVC Flooring, False Ceiling & Thermal Insulation" class="hero-img" />
+      <div class="absolute inset-0 bg-gradient-to-r from-lpNavy/90 via-lpNavy/65 to-lpNavy/30"></div>
+    </div>
+
+    <!-- Foreground Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-bold tracking-[0.16em] uppercase text-white mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-lpRed animate-pulse"></span>
           <span>Ahmedabad &bull; Residential, Commercial &amp; Industrial</span>
         </div>
 
-        <h1 class="typo-hero text-lpNavy mb-6">
+        <h1 class="typo-hero text-white mb-6">
           Ceiling, Flooring, Partition, Roofing &amp; <span class="text-lpRed">Aluminium Glass</span>.
         </h1>
 
-        <p class="text-base sm:text-lg text-steel leading-relaxed mb-8 max-w-xl">
+        <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-9 max-w-xl">
           LP Enterprise delivers complete architectural execution — 12mm toughened glass partitions, sliding aluminium windows, acoustic false ceilings, PVC flooring, thermal insulation, and custom pergola roofing.
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <a href="#quote" class="btn-pill bg-lpNavy text-white hover:bg-lpRed shadow-md">
+          <a href="#quote" class="btn-pill bg-lpRed text-white hover:bg-white hover:text-lpNavy shadow-xl">
             <span>Request Site Measurement</span>
             <span>&rarr;</span>
           </a>
-          <a href="#divisions" class="btn-pill bg-white border border-lpNavy/15 text-lpNavy hover:border-lpNavy">
+          <a href="#divisions" class="btn-pill bg-white/10 backdrop-blur-md border border-white/25 text-white hover:bg-white/20">
             <span>View All Services</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-lpNavy/10">
-          <div>
-            <div class="font-display font-bold text-2xl text-lpNavy">12mm</div>
-            <div class="text-xs text-steel mt-0.5">Toughened Glass</div>
+        <div class="flex items-center justify-between mt-12 pt-8 border-t border-white/15">
+          <div class="grid grid-cols-3 gap-6 sm:gap-10">
+            <div>
+              <div class="font-display font-bold text-2xl text-white">12mm</div>
+              <div class="text-xs text-white/65 mt-0.5">Toughened Glass</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl text-lpRed">Turnkey</div>
+              <div class="text-xs text-white/65 mt-0.5">Ceiling to Flooring</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl text-white">62K+</div>
+              <div class="text-xs text-white/65 mt-0.5">Trusted Community</div>
+            </div>
           </div>
-          <div>
-            <div class="font-display font-bold text-2xl text-lpRed">Turnkey</div>
-            <div class="text-xs text-steel mt-0.5">Ceiling to Flooring</div>
-          </div>
-          <div>
-            <div class="font-display font-bold text-2xl text-lpNavy">62K+</div>
-            <div class="text-xs text-steel mt-0.5">Trusted Community</div>
+
+          <div class="hidden sm:flex items-center gap-2">
+            <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white/15 text-white hover:bg-lpRed flex items-center justify-center text-sm font-bold transition">&larr;</button>
+            <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white/15 text-white hover:bg-lpRed flex items-center justify-center text-sm font-bold transition">&rarr;</button>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Right Matched Work Showcase Carousel -->
-      <div class="lg:col-span-6">
-        <div class="relative rounded-3xl overflow-hidden bg-lpNavy shadow-2xl border border-lpNavy/10 aspect-[4/3]">
-          <div class="hero-slide active" data-slide="0">
-            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85" alt="12mm Toughened Glass Office Partition & False Ceiling" class="hero-img" />
-            <div class="absolute inset-0 bg-gradient-to-t from-lpNavy/85 via-transparent to-transparent"></div>
-            <div class="absolute bottom-6 left-6 right-6 text-white">
-              <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-white/75 block mb-1">01 &bull; Partition &amp; Ceiling</span>
-              <div class="font-display font-semibold text-lg">12mm Glass Office Partitions &amp; Acoustic Ceilings</div>
-            </div>
-          </div>
-
-          <div class="hero-slide" data-slide="1">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Aluminium Windows, Doors & Architectural Glazing" class="hero-img" />
-            <div class="absolute inset-0 bg-gradient-to-t from-lpNavy/85 via-transparent to-transparent"></div>
-            <div class="absolute bottom-6 left-6 right-6 text-white">
-              <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-white/75 block mb-1">02 &bull; Aluminium &amp; Glass</span>
-              <div class="font-display font-semibold text-lg">Slim Aluminium Windows, Doors &amp; Pergola Roofing</div>
-            </div>
-          </div>
-
-          <div class="hero-slide" data-slide="2">
-            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=85" alt="Commercial Flooring, Ceiling & Interior Fit-Out" class="hero-img" />
-            <div class="absolute inset-0 bg-gradient-to-t from-lpNavy/85 via-transparent to-transparent"></div>
-            <div class="absolute bottom-6 left-6 right-6 text-white">
-              <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-white/75 block mb-1">03 &bull; Flooring &amp; Insulation</span>
-              <div class="font-display font-semibold text-lg">PVC Flooring, Thermal Insulation &amp; Glass Film</div>
-            </div>
-          </div>
-
-          <!-- Clean Slide Controls -->
-          <div class="absolute top-5 right-5 z-20 flex items-center gap-2">
-            <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white/90 text-lpNavy hover:bg-lpRed hover:text-white flex items-center justify-center text-sm font-bold transition shadow">&larr;</button>
-            <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white/90 text-lpNavy hover:bg-lpRed hover:text-white flex items-center justify-center text-sm font-bold transition shadow">&rarr;</button>
-          </div>
-          <div class="absolute bottom-6 right-6 z-20 flex items-center gap-1.5">
-            <button onclick="goToSlide(0)" class="hero-dot h-1.5 w-6 rounded-full bg-white transition-all"></button>
-            <button onclick="goToSlide(1)" class="hero-dot h-1.5 w-2 rounded-full bg-white/40 transition-all"></button>
-            <button onclick="goToSlide(2)" class="hero-dot h-1.5 w-2 rounded-full bg-white/40 transition-all"></button>
-          </div>
-        </div>
-      </div>
+    <!-- Bottom Slide Dots -->
+    <div class="absolute bottom-6 right-8 z-20 flex items-center gap-1.5">
+      <button onclick="goToSlide(0)" class="hero-dot h-1.5 w-6 rounded-full bg-white transition-all"></button>
+      <button onclick="goToSlide(1)" class="hero-dot h-1.5 w-2 rounded-full bg-white/40 transition-all"></button>
+      <button onclick="goToSlide(2)" class="hero-dot h-1.5 w-2 rounded-full bg-white/40 transition-all"></button>
     </div>
   </section>
 

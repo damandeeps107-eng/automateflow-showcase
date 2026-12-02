@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CM Marble — Finest Quality Marble &amp; Granite</title>
+  <meta name="description" content="CM Marble — Premium Italian Marble, Indian Granite, Bookmatched Slabs &amp; Architectural Stone Work." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#141413',
+            alabaster: '#FAF9F6',
+            travertine: '#EFECE6',
+            goldAccent: '#B48A5A',
+            slateMuted: '#5C5B57'
+          },
+          fontFamily: {
+            serifDisplay: ['Cormorant Garamond', 'serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { margin: 0; padding: 0; background: #FAF9F6; color: #141413; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .typo-hero { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.3rem, 4.5vw, 4rem); font-weight: 700; line-height: 1.07; letter-spacing: -0.03em; }
+    .typo-h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.8rem, 3vw, 2.65rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+    .typo-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+
+    .min-header { background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(20, 20, 19, 0.08); transition: all 0.35s var(--ease); }
+    .min-header.scrolled { box-shadow: 0 10px 30px -14px rgba(20, 20, 19, 0.14); }
+
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease), visibility 0.9s; }
+    .hero-slide.active { opacity: 1; visibility: visible; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 7s ease-out; }
+    .hero-slide.active .hero-img { transform: scale(1.06); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .stone-card { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .stone-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px rgba(20, 20, 19, 0.12); }
+
+    .btn-pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.7rem; border-radius: 9999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 0.3s var(--ease); cursor: pointer; }
+    .btn-pill:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian antialiased">
+
+  <!-- Minimal High-Profile Header -->
+  <header id="mainNav" class="min-header fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded-lg bg-obsidian text-alabaster flex items-center justify-center font-serifDisplay text-xl font-bold tracking-wider border border-goldAccent/40">
+          CM
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display text-sm sm:text-base font-extrabold tracking-[0.12em] uppercase text-obsidian">CM Marble</span>
+          <span class="block text-[10px] font-medium tracking-[0.14em] uppercase text-slateMuted">Fine Marble &amp; Granite</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold text-obsidian/80">
+        <a href="#collections" class="hover:text-goldAccent transition">Collections</a>
+        <a href="#standards" class="hover:text-goldAccent transition">Standards</a>
+        <a href="#quote" class="hover:text-goldAccent transition">Request Quote</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+918905932448" class="hidden md:inline-block text-xs font-semibold text-obsidian hover:text-goldAccent transition">+91 89059 32448</a>
+        <a href="#quote" class="px-5 py-2.5 rounded-full bg-obsidian text-white text-xs font-semibold tracking-wide hover:bg-goldAccent transition shadow-sm">
+          Book Slab Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Animated Background Hero -->
+  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-obsidian flex items-end pb-16 sm:pb-24 pt-36">
+    <div class="hero-slide active" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85" alt="Bookmatched Luxury Marble Living Room Flooring" class="hero-img" />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/65 to-obsidian/30"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85" alt="Architectural Marble & Granite Interiors" class="hero-img" />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/65 to-obsidian/30"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1800&q=85" alt="Premium Natural Stone Countertops & Surfaces" class="hero-img" />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/65 to-obsidian/30"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-2xl">
+        <span class="typo-eyebrow text-goldAccent block mb-4">Imported Marble &bull; Indian Granite &bull; Architectural Stone</span>
+        <h1 class="typo-hero text-white mb-6">
+          Finest Quality Marble &amp; Granite, Curated for Timeless Spaces.
+        </h1>
+        <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-8 max-w-xl">
+          Hand-selected slabs with consistent veining, mirror-grade resin polish, and precision cut-to-size supply for luxury residences, villas, and commercial projects.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#collections" class="btn-pill bg-white text-obsidian hover:bg-goldAccent hover:text-white">
+            Explore Stone Collections
+          </a>
+          <a href="https://wa.me/918905932448?text=Hello%20CM%20Marble%2C%20I%20would%20like%20to%20enquire%20about%20marble%20and%20granite%20slabs." target="_blank" rel="noopener" class="btn-pill bg-white/10 text-white border border-white/25 backdrop-blur-md hover:bg-white/20">
+            WhatsApp Enquiry
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Slide Indicators -->
+      <div class="mt-12 flex items-center gap-3">
+        <button onclick="setHeroSlide(0)" class="hero-dot h-1.5 w-10 rounded-full bg-white transition-all" aria-label="Slide 1"></button>
+        <button onclick="setHeroSlide(1)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 2"></button>
+        <button onclick="setHeroSlide(2)" class="hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stone Collections -->
+  <section id="collections" class="py-20 sm:py-28 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div>
+        <span class="typo-eyebrow text-goldAccent block mb-3">Our Collections</span>
+        <h2 class="typo-h2 text-obsidian">Natural Stone for Every Surface</h2>
+      </div>
+      <p class="text-sm text-slateMuted max-w-md leading-relaxed">
+        Direct quarry sourcing ensures uniform lot matching, rich natural character, and competitive project pricing.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="reveal stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/8">
+        <div class="aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Italian & Imported Marble" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <span class="text-[11px] font-bold tracking-widest uppercase text-goldAccent">01 / Luxury Flooring</span>
+          <h3 class="font-display text-xl font-bold text-obsidian mt-1 mb-2">Italian &amp; Imported Marble</h3>
+          <p class="text-sm text-slateMuted leading-relaxed">Statuario, Carrara, Botticino, and Travertine lots ideal for grand living rooms, lobbies, and feature walls.</p>
+        </div>
+      </div>
+
+      <div class="reveal stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/8">
+        <div class="aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=80" alt="Premium Indian Granite" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <span class="text-[11px] font-bold tracking-widest uppercase text-goldAccent">02 / High Durability</span>
+          <h3 class="font-display text-xl font-bold text-obsidian mt-1 mb-2">Premium Indian Granite</h3>
+          <p class="text-sm text-slateMuted leading-relaxed">Absolute Black, Galaxy, Lakha Red, and leather-finish granite slabs built for kitchens, staircases, and exteriors.</p>
+        </div>
+      </div>
+
+      <div class="reveal stone-card bg-white rounded-2xl overflow-hidden border border-obsidian/8">
+        <div class="aspect-[16/10] overflow-hidden bg-travertine">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" alt="Bookmatched & Feature Walls" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <span class="text-[11px] font-bold tracking-widest uppercase text-goldAccent">03 / Architectural Detail</span>
+          <h3 class="font-display text-xl font-bold text-obsidian mt-1 mb-2">Bookmatched Slabs &amp; Cladding</h3>
+          <p class="text-sm text-slateMuted leading-relaxed">Mirror-matched slab sequences for TV backdrops, double-height foyers, and bespoke hotel interiors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standards & Specs -->
+  <section id="standards" class="py-20 bg-travertine border-y border-obsidian/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-xl mb-12">
+        <span class="typo-eyebrow text-goldAccent block mb-3">Why CM Marble</span>
+        <h2 class="typo-h2 text-obsidian">Precision From Block to Site</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal bg-white p-6 rounded-2xl border border-obsidian/8">
+          <div class="text-2xl font-display font-bold text-goldAccent mb-2">18–20mm</div>
+          <h4 class="font-display font-bold text-obsidian mb-1">Calibrated Thickness</h4>
+          <p class="text-xs text-slateMuted leading-relaxed">Uniform gang-saw cutting and epoxy-resin reinforcement for zero hairline cracks.</p>
+        </div>
+        <div class="reveal bg-white p-6 rounded-2xl border border-obsidian/8">
+          <div class="text-2xl font-display font-bold text-goldAccent mb-2">100%</div>
+          <h4 class="font-display font-bold text-obsidian mb-1">Lot-Matched Supply</h4>
+          <p class="text-xs text-slateMuted leading-relaxed">Sequential slabs from the same block so veins flow cleanly across large rooms.</p>
+        </div>
+        <div class="reveal bg-white p-6 rounded-2xl border border-obsidian/8">
+          <div class="text-2xl font-display font-bold text-goldAccent mb-2">Custom</div>
+          <h4 class="font-display font-bold text-obsidian mb-1">Cut-to-Size &amp; Molding</h4>
+          <p class="text-xs text-slateMuted leading-relaxed">CNC bullnose, chamfer, and staircase treads prepared to your exact site drawings.</p>
+        </div>
+        <div class="reveal bg-white p-6 rounded-2xl border border-obsidian/8">
+          <div class="text-2xl font-display font-bold text-goldAccent mb-2">Safe</div>
+          <h4 class="font-display font-bold text-obsidian mb-1">Protected Dispatch</h4>
+          <p class="text-xs text-slateMuted leading-relaxed">Timber-crated slab loading with transparent sq.ft. measurement at yard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request Quote / WhatsApp CTA -->
+  <section id="quote" class="py-20 sm:py-28 max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="reveal bg-obsidian text-white rounded-3xl p-8 sm:p-12 shadow-xl">
+      <span class="typo-eyebrow text-goldAccent block mb-3">Direct Yard Enquiry</span>
+      <h2 class="typo-h2 text-white mb-4">Need Slab Photos or Project Pricing?</h2>
+      <p class="text-sm text-white/75 leading-relaxed mb-8 max-w-xl">
+        Share your required stone type and approximate square footage — our team will send live lot photos, thickness specs, and wholesale rates on WhatsApp.
+      </p>
+
+      <form onsubmit="sendWhatsAppQuote(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input id="qName" type="text" required placeholder="Your Name / Firm" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-goldAccent" />
+        <input id="qStone" type="text" required placeholder="Stone Type (e.g. Italian Marble, Black Granite)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-goldAccent" />
+        <input id="qArea" type="text" placeholder="Approx. Area (e.g. 2,500 sq.ft.)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-goldAccent" />
+        <button type="submit" class="px-6 py-3.5 rounded-xl bg-goldAccent text-white font-display text-sm font-bold hover:bg-white hover:text-obsidian transition cursor-pointer">
+          Get Live Photos on WhatsApp &rarr;
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="border-t border-obsidian/10 py-8 text-center text-xs text-slateMuted">
+    <p>&copy; 2026 CM Marble. Finest Quality Marble &amp; Granite &bull; +91 89059 32448</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    let curSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    function setHeroSlide(i) {
+      curSlide = i;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      dots.forEach((d, idx) => {
+        d.className = idx === i
+          ? 'hero-dot h-1.5 w-10 rounded-full bg-white transition-all'
+          : 'hero-dot h-1.5 w-6 rounded-full bg-white/35 transition-all';
+      });
+    }
+    setInterval(() => setHeroSlide((curSlide + 1) % slides.length), 5000);
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    function sendWhatsAppQuote(e) {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const stone = document.getElementById('qStone').value.trim();
+      const area = document.getElementById('qArea').value.trim() || 'Not specified';
+      const msg = `Hello CM Marble, I am ${name}. Looking for ${stone} (Approx. area: ${area}). Please share available slab photos and pricing.`;
+      window.open(`https://wa.me/918905932448?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

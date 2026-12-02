@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanFix Care — Marble Diamond Polishing, Deep Cleaning &amp; Pest Control | Delhi NCR</title>
+  <meta name="description" content="UrbanFix Care Delhi NCR — Trusted team for Marble Diamond Polishing, Full Home Deep Cleaning, Pest Control &amp; Home Repair Services." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepNavy: '#0F1C2E',
+            cleanBg: '#F7F9FB',
+            softMint: '#EAF2F8',
+            tealBrand: '#0EA5E9',
+            slateCopy: '#475569'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { margin: 0; padding: 0; background: #F7F9FB; color: #0F1C2E; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .typo-hero { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.15rem, 4.3vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+    .typo-h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.75rem, 3vw, 2.55rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+    .typo-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+
+    .min-header { background: rgba(247, 249, 251, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(15, 28, 46, 0.08); transition: all 0.35s var(--ease); }
+    .min-header.scrolled { box-shadow: 0 10px 30px -14px rgba(15, 28, 46, 0.14); }
+
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s var(--ease), visibility 1s; }
+    .hero-slide.active { opacity: 1; visibility: visible; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 7.5s ease-out; }
+    .hero-slide.active .hero-img { transform: scale(1.07); }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { animation: heroFadeUp 0.8s var(--ease) 0.1s both; }
+    .anim-2 { animation: heroFadeUp 0.85s var(--ease) 0.25s both; }
+    .anim-3 { animation: heroFadeUp 0.85s var(--ease) 0.4s both; }
+    .anim-4 { animation: heroFadeUp 0.85s var(--ease) 0.55s both; }
+    .anim-5 { animation: heroFadeUp 0.85s var(--ease) 0.7s both; }
+
+    .ticker-wrap { display: inline-block; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+    .ticker-out { opacity: 0; transform: translateY(-6px); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .svc-card { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .svc-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px rgba(15, 28, 46, 0.14); }
+
+    .btn-pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.7rem; border-radius: 9999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 0.3s var(--ease); cursor: pointer; }
+    .btn-pill:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-cleanBg text-deepNavy antialiased">
+
+  <!-- Minimal High-Profile Header -->
+  <header id="mainNav" class="min-header fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3.5 shrink-0">
+        <img src="assets/urbanfix_logo.jpg" alt="UrbanFix Care Logo" class="h-12 w-12 object-cover rounded-lg border border-tealBrand/30 shadow-sm" />
+        <div class="leading-tight">
+          <span class="block font-display text-sm sm:text-base font-extrabold tracking-[0.06em] uppercase text-deepNavy">UrbanFix Care</span>
+          <span class="block text-[10px] font-medium tracking-[0.12em] uppercase text-slateCopy">Delhi NCR &bull; Marble Polish &amp; Deep Cleaning</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold text-deepNavy/80">
+        <a href="#services" class="hover:text-tealBrand transition">Services &amp; Rates</a>
+        <a href="#promise" class="hover:text-tealBrand transition">Why UrbanFix</a>
+        <a href="#book" class="hover:text-tealBrand transition">Book Inspection</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+919990810666" class="hidden md:inline-block text-xs font-semibold text-deepNavy hover:text-tealBrand transition">+91 99908 10666</a>
+        <a href="#book" class="px-5 py-2.5 rounded-full bg-deepNavy text-white text-xs font-semibold tracking-wide hover:bg-tealBrand transition shadow-sm">
+          Book Same-Day Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Animated Hero -->
+  <section id="top" class="relative min-h-[92vh] w-full overflow-hidden bg-deepNavy flex items-end pb-14 sm:pb-20 pt-32">
+    <div class="hero-slide active" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85" alt="Mirror-Finish Marble Diamond Polishing Delhi NCR" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(15,28,46,0.92) 0%, rgba(15,28,46,0.66) 55%, rgba(15,28,46,0.28) 100%);"></div>
+    </div>
+
+    <div class="hero-slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1600&q=85" alt="Professional Deep Cleaning & Bathroom Restoration" class="hero-img" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(15,28,46,0.92) 0%, rgba(15,28,46,0.66) 55%, rgba(15,28,46,0.28) 100%);"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-2xl">
+        <div class="anim-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-tealBrand/45 backdrop-blur-md mb-5">
+          <span class="w-2 h-2 rounded-full bg-tealBrand animate-pulse"></span>
+          <span id="heroTicker" class="ticker-wrap text-[11px] font-bold tracking-[0.15em] uppercase text-sky-300">
+            Fast Service &bull; Affordable Price &bull; Trusted Delhi NCR Team
+          </span>
+        </div>
+
+        <h1 class="anim-2 typo-hero text-white mb-5">
+          Marble Diamond Polishing &amp; Deep Cleaning Across Delhi NCR.
+        </h1>
+
+        <p class="anim-3 text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+          Restore mirror-like floor shine and spotless hygiene with <strong class="text-white">UrbanFix Care</strong> — Italian &amp; Indian marble diamond polishing, full-home deep cleaning, pest control &amp; home repairs.
+        </p>
+
+        <div class="anim-4 flex flex-wrap items-center gap-4 mb-10">
+          <a href="#services" class="btn-pill bg-white text-deepNavy hover:bg-tealBrand hover:text-white">
+            Explore Services &amp; Rates
+          </a>
+          <a href="https://wa.me/919990810666?text=Hello%20UrbanFix%20Care%2C%20I%20would%20like%20a%20quote%20for%20marble%20polishing%20and%20deep%20cleaning%20in%20Delhi%20NCR." target="_blank" rel="noopener" class="btn-pill bg-white/10 text-white border border-white/30 backdrop-blur-md hover:bg-white/20">
+            WhatsApp Instant Quote
+          </a>
+        </div>
+
+        <div class="anim-5 grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-white/15">
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">7-Step</div>
+            <div class="text-[11px] text-white/65">Diamond Pad Polish</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">Same Day</div>
+            <div class="text-[11px] text-white/65">Delhi NCR Dispatch</div>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-white">Verified</div>
+            <div class="text-[11px] text-white/65">Trained In-House Crew</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services & Indicative Pricing -->
+  <section id="services" class="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-12">
+      <span class="typo-eyebrow text-tealBrand block mb-2.5">Our Core Services</span>
+      <h2 class="typo-h2 text-deepNavy">Spotless Homes &amp; Mirror-Finish Floors</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="reveal svc-card bg-white rounded-2xl overflow-hidden border border-deepNavy/10">
+        <div class="aspect-[4/3] overflow-hidden bg-softMint">
+          <img src="https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?auto=format&fit=crop&w=900&q=85" alt="Marble Diamond Polishing" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-deepNavy">Marble Diamond Polishing</h3>
+            <span class="font-display text-sm font-extrabold text-tealBrand shrink-0">&#8377;22 – &#8377;45 / sq.ft.</span>
+          </div>
+          <p class="text-xs text-slateCopy leading-relaxed mb-4">Multi-stage Italian diamond pad grinding, crack filling, and crystallization for glass-like reflection.</p>
+          <a href="https://wa.me/919990810666?text=Hello%20UrbanFix%20Care%2C%20please%20share%20rates%20for%20Marble%20Diamond%20Polishing." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-softMint hover:bg-deepNavy hover:text-white text-xs font-bold text-deepNavy transition">
+            Book Polishing Quote &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal svc-card bg-white rounded-2xl overflow-hidden border border-deepNavy/10">
+        <div class="aspect-[4/3] overflow-hidden bg-softMint">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Full Home & Office Deep Cleaning" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-deepNavy">Full Home Deep Cleaning</h3>
+            <span class="font-display text-sm font-extrabold text-tealBrand shrink-0">Starting &#8377;2,499</span>
+          </div>
+          <p class="text-xs text-slateCopy leading-relaxed mb-4">Mechanized kitchen degreasing, bathroom descaling, sofa shampooing, and window sanitization.</p>
+          <a href="https://wa.me/919990810666?text=Hello%20UrbanFix%20Care%2C%20I%20need%20Full%20Home%20Deep%20Cleaning%20pricing." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-softMint hover:bg-deepNavy hover:text-white text-xs font-bold text-deepNavy transition">
+            Book Cleaning Quote &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal svc-card bg-white rounded-2xl overflow-hidden border border-deepNavy/10">
+        <div class="aspect-[4/3] overflow-hidden bg-softMint">
+          <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=85" alt="Pest Control & Repair Services" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-deepNavy">Pest Control &amp; Home Repair</h3>
+            <span class="font-display text-sm font-extrabold text-tealBrand shrink-0">Starting &#8377;899</span>
+          </div>
+          <p class="text-xs text-slateCopy leading-relaxed mb-4">Odorless termite, cockroach &amp; ant treatment along with plumbing, grouting, and general home maintenance.</p>
+          <a href="https://wa.me/919990810666?text=Hello%20UrbanFix%20Care%2C%20please%20share%20Pest%20Control%20and%20Repair%20details." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-softMint hover:bg-deepNavy hover:text-white text-xs font-bold text-deepNavy transition">
+            Book Service Quote &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why UrbanFix -->
+  <section id="promise" class="py-20 bg-softMint border-y border-deepNavy/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-xl mb-12">
+        <span class="typo-eyebrow text-tealBrand block mb-3">Why Delhi NCR Trusts Us</span>
+        <h2 class="typo-h2 text-deepNavy">Fast Service. Affordable Price. Trusted Team.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-7 rounded-2xl border border-deepNavy/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-tealBrand">01 / Transparent Rates</span>
+          <h4 class="font-display text-lg font-bold text-deepNavy mt-2 mb-2">No Hidden Charges</h4>
+          <p class="text-sm text-slateCopy leading-relaxed">Clear per-sq.ft. polishing and flat-rate deep cleaning packages shared upfront before work starts.</p>
+        </div>
+        <div class="reveal bg-white p-7 rounded-2xl border border-deepNavy/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-tealBrand">02 / Industrial Machines</span>
+          <h4 class="font-display text-lg font-bold text-deepNavy mt-2 mb-2">Zero-Damage Diamond Pads</h4>
+          <p class="text-sm text-slateCopy leading-relaxed">Heavy-duty Klindex-grade polishing pads and eco-safe chemicals safe for Italian marble, kids &amp; pets.</p>
+        </div>
+        <div class="reveal bg-white p-7 rounded-2xl border border-deepNavy/8">
+          <span class="text-xs font-bold uppercase tracking-widest text-tealBrand">03 / All Delhi NCR</span>
+          <h4 class="font-display text-lg font-bold text-deepNavy mt-2 mb-2">Delhi, Noida &amp; Gurgaon</h4>
+          <p class="text-sm text-slateCopy leading-relaxed">Quick team dispatch across South Delhi, Dwarka, Noida, Greater Noida, Faridabad &amp; Gurugram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="book" class="py-20 sm:py-24 max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 bg-deepNavy text-white rounded-3xl p-8 sm:p-12 shadow-xl items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="typo-eyebrow text-tealBrand block">Free Site Estimate</span>
+        <h2 class="typo-h2 text-white">UrbanFix Care</h2>
+        <p class="text-sm text-white/75 leading-relaxed">
+          Serving Homes, Villas &amp; Offices across Delhi NCR
+        </p>
+        <p class="text-sm text-white/85"><strong class="text-tealBrand">Call / WhatsApp:</strong> +91 99908 10666</p>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form onsubmit="sendWhatsAppBook(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="bName" type="text" required placeholder="Your Name" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-tealBrand" />
+          <input id="bSvc" type="text" required placeholder="Service (e.g. Marble Polish, 3BHK Cleaning)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-tealBrand" />
+          <input id="bLoc" type="text" placeholder="Locality (e.g. Noida Sec 62, South Delhi)" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-tealBrand" />
+          <button type="submit" class="px-6 py-3.5 rounded-xl bg-tealBrand text-white font-display text-sm font-bold hover:bg-white hover:text-deepNavy transition cursor-pointer">
+            Get Quote on WhatsApp &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-deepNavy/10 py-8 text-center text-xs text-slateCopy">
+    <p>&copy; 2026 UrbanFix Care, Delhi NCR. Marble Polishing, Deep Cleaning &amp; Pest Control &bull; +91 99908 10666</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    let curSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    setInterval(() => {
+      curSlide = (curSlide + 1) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === curSlide));
+    }, 5500);
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    function sendWhatsAppBook(e) {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const svc = document.getElementById('bSvc').value.trim();
+      const loc = document.getElementById('bLoc').value.trim() || 'Delhi NCR';
+      const msg = `Hello UrbanFix Care, I am ${name}. Looking for ${svc} in ${loc}. Please share your rates and earliest slot.`;
+      window.open(`https://wa.me/919990810666?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

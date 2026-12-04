@@ -19,18 +19,7 @@
 </head>
 <body class="antialiased">
 
-  <!-- Minimal Top Bar -->
-  <div class="border-b border-[#E5E2DC] bg-[#F7F6F2] text-xs text-[#6B6A65]">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-6 py-2.5">
-      <div>SLS Tower Sec-V · Elgin Road · Shakespeare Sarani · Rashbehari Ave, Kolkata</div>
-      <div class="flex items-center gap-6">
-        <span>1,000+ Projects · 20+ Years</span>
-        <a href="tel:+916292320069" class="text-[#1C1C1A] font-medium">+91 629 232 0069</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Minimal Navbar -->
+  <!-- Clean Single-Row Minimal Navbar -->
   <header class="sticky top-0 z-50 border-b border-[#E5E2DC] bg-[#F7F6F2]/95 backdrop-blur-sm">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
       <a href="#" class="leading-tight">
@@ -45,9 +34,9 @@
         <a href="#founder" class="hover:text-[#1C1C1A] transition">Founder</a>
         <a href="#showrooms" class="hover:text-[#1C1C1A] transition">Showrooms</a>
       </nav>
-      <a href="#consultation" class="rounded-lg bg-[#1C1C1A] px-5 py-2.5 text-xs font-medium tracking-wider uppercase text-white hover:bg-[#333330] transition">
-        Get Rough BOQ
-      </a>
+      <button onclick="openWaModal()" class="rounded-lg bg-[#1C1C1A] px-5 py-2.5 text-xs font-medium tracking-wider uppercase text-white hover:bg-[#333330] transition cursor-pointer">
+        Enquire Now
+      </button>
     </div>
   </header>
 
@@ -286,15 +275,17 @@
   <!-- Founder & Artique Living Section -->
   <section id="founder" class="bg-white py-20 border-b border-[#E5E2DC]">
     <div class="mx-auto max-w-6xl px-6 grid gap-10 lg:grid-cols-12 items-center">
-      <div class="lg:col-span-4 rounded-2xl border border-[#E5E2DC] bg-[#F7F6F2] p-8 shadow-sm">
-        <div class="h-14 w-14 rounded-full bg-[#1C1C1A] text-white flex items-center justify-center text-lg font-semibold mb-5">RS</div>
-        <div class="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B6A65]">Founder</div>
-        <h3 class="text-2xl font-semibold text-[#1C1C1A] mt-1">Rohit Sarda</h3>
-        <div class="text-xs text-[#6B6A65] mt-1">Co-led with Anupama Sarda · Artique Living</div>
-        <div class="mt-6 border-t border-[#E5E2DC] pt-5 text-xs text-[#4A4945] space-y-2.5">
-          <div>✓ 1,000+ Projects Delivered</div>
-          <div>✓ 20+ Years in Surfaces &amp; Landscaping</div>
-          <div>✓ 4 Experience Studios in Kolkata</div>
+      <div class="lg:col-span-4 rounded-2xl border border-[#E5E2DC] bg-[#F7F6F2] overflow-hidden shadow-sm">
+        <img src="./founder_rohit.jpg" alt="Rohit Sarda - Founder" class="h-64 w-full object-cover object-top" />
+        <div class="p-7">
+          <div class="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B6A65]">Founder</div>
+          <h3 class="text-2xl font-semibold text-[#1C1C1A] mt-1">Rohit Sarda</h3>
+          <div class="text-xs text-[#6B6A65] mt-1">Co-led with Anupama Sarda · Artique Living</div>
+          <div class="mt-5 border-t border-[#E5E2DC] pt-4 text-xs text-[#4A4945] space-y-2">
+            <div>✓ 1,000+ Projects Delivered</div>
+            <div>✓ 20+ Years in Surfaces &amp; Landscaping</div>
+            <div>✓ 4 Experience Studios in Kolkata</div>
+          </div>
         </div>
       </div>
       <div class="lg:col-span-8">
@@ -395,7 +386,66 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Trigger + Quick Enquiry Modal -->
+  <button onclick="openWaModal()" aria-label="WhatsApp Enquiry" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-[#1C1C1A] px-5 py-3.5 text-xs font-semibold tracking-wider uppercase text-white shadow-xl hover:bg-[#333330] transition cursor-pointer">
+    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+    WhatsApp Enquiry
+  </button>
+
+  <div id="waModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs px-4">
+    <div class="w-full max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-7 shadow-2xl relative">
+      <button onclick="closeWaModal()" class="absolute right-5 top-5 text-stone-400 hover:text-[#1C1C1A] text-lg cursor-pointer">✕</button>
+      <div class="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B6A65]">Instant Consultation</div>
+      <h3 class="text-xl font-semibold text-[#1C1C1A] mt-1">Start Your Project Enquiry</h3>
+      <p class="text-xs text-[#6B6A65] mt-1 mb-5">Fill your details below to send a pre-qualified brief directly on WhatsApp.</p>
+      <div class="space-y-3.5">
+        <input id="mName" type="text" placeholder="Your Full Name" class="w-full rounded-lg border border-[#D8D4CC] bg-[#F7F6F2] px-4 py-2.5 text-sm outline-none" />
+        <select id="mSpace" class="w-full rounded-lg border border-[#D8D4CC] bg-[#F7F6F2] px-4 py-2.5 text-sm outline-none">
+          <option>Rooftop / Terrace</option>
+          <option>Pergola / Gazebo</option>
+          <option>Architectural Glasshouse</option>
+          <option>Garden &amp; Vertical Landscaping</option>
+          <option>Facade, Driveway &amp; Boundary Wall</option>
+          <option>Bathrooms, Tiles &amp; Surfaces</option>
+        </select>
+        <select id="mBudget" class="w-full rounded-lg border border-[#D8D4CC] bg-[#F7F6F2] px-4 py-2.5 text-sm outline-none">
+          <option>₹3 Lakhs – ₹7 Lakhs</option>
+          <option>₹7 Lakhs – ₹15 Lakhs</option>
+          <option>₹15 Lakhs – ₹30 Lakhs+</option>
+        </select>
+        <select id="mStudio" class="w-full rounded-lg border border-[#D8D4CC] bg-[#F7F6F2] px-4 py-2.5 text-sm outline-none">
+          <option>Salt Lake Sector V (SLS Tower)</option>
+          <option>Elgin Road (Opp. Forum Mall)</option>
+          <option>Shakespeare Sarani</option>
+          <option>Rashbehari Avenue</option>
+        </select>
+        <button onclick="submitModalWa()" class="w-full rounded-lg bg-[#1C1C1A] py-3.5 text-xs font-semibold tracking-wider uppercase text-white hover:bg-[#333330] transition cursor-pointer">
+          Send on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    function openWaModal() {
+      const m = document.getElementById('waModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeWaModal() {
+      const m = document.getElementById('waModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function submitModalWa() {
+      const name = document.getElementById('mName').value.trim() || 'Client';
+      const space = document.getElementById('mSpace').value;
+      const budget = document.getElementById('mBudget').value;
+      const studio = document.getElementById('mStudio').value;
+      const msg = `Hello Designer Home & Landscapes team! My name is ${name}. I would like a rough BOQ & consultation for ${space} (Budget: ${budget}, Studio: ${studio}).`;
+      window.open(`https://wa.me/916291152536?text=${encodeURIComponent(msg)}`, '_blank');
+      closeWaModal();
+    }
     let slideIdx = 0;
     const slides = document.querySelectorAll('.hero-slide');
     if (slides.length > 1) {

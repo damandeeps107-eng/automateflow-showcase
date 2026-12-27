@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inshaat Homes & Interiors — Turnkey Construction & Luxury Interiors, Srinagar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #f3f1ec;
+    --card: #ffffff;
+    --border: rgba(24, 24, 22, 0.1);
+    --gold: #9a7438;
+    --gold-dark: #7d5c28;
+    --text: #161614;
+    --muted: #5b5f5c;
+    --wa: #16a34a;
+    --shadow-sm: 0 8px 24px rgba(22, 22, 20, 0.05);
+    --shadow-lg: 0 24px 60px rgba(22, 22, 20, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  .demo-bar {
+    background: #161614;
+    color: #f5f2eb;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px 16px;
+    letter-spacing: 0.02em;
+  }
+  .demo-bar strong { color: #e4c58e; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 249, 246, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-svg { width: 42px; height: 42px; flex-shrink: 0; }
+  .brand-name { font-size: 24px; font-weight: 700; line-height: 0.95; color: var(--text); }
+  .brand-sub { font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; margin-top: 2px; }
+  .nav-links { display: flex; gap: 30px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .nav-links a { transition: color .2s ease; }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none; transition: all .22s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-dark { background: var(--text); color: #fff; box-shadow: 0 8px 20px rgba(22,22,20,0.16); }
+  .btn-light { background: rgba(255,255,255,0.92); color: var(--text); border: 1px solid rgba(255,255,255,0.6); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 8px 20px rgba(22,163,74,0.22); }
+
+  /* Full-bleed Architectural Hero */
+  .hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(95deg, rgba(250,249,246,0.82) 0%, rgba(250,249,246,0.52) 48%, rgba(250,249,246,0.04) 100%),
+      url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90') center/cover no-repeat;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    padding: 76px 0 64px;
+    max-width: 650px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-dark); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.02;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-dark); }
+  .hero p {
+    color: #3f4340;
+    font-size: 16px;
+    max-width: 530px;
+    margin-bottom: 30px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+  .hero-stats {
+    display: inline-grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 28px;
+    background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-stats strong { display: block; font-size: 26px; line-height: 1; font-family: 'Cormorant Garamond', serif; color: var(--text); }
+  .hero-stats span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 24px; margin-bottom: 40px; flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: clamp(36px, 4.2vw, 52px); line-height: 1.05; font-weight: 600; }
+  .section-head p { color: var(--muted); max-width: 460px; font-size: 15px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .filter-btn {
+    background: #fff; color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .2s ease;
+  }
+  .filter-btn:hover { border-color: var(--text); color: var(--text); }
+  .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Portfolio */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .proj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .proj-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .proj-img-wrap { overflow: hidden; height: 240px; }
+  .proj-img {
+    height: 100%; width: 100%; background-size: cover; background-position: center;
+    transition: transform .45s ease;
+  }
+  .proj-card:hover .proj-img { transform: scale(1.06); }
+  .proj-body { padding: 20px 22px 22px; }
+  .proj-tag { font-size: 11px; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; }
+  .proj-body h3 { font-size: 26px; margin: 4px 0 6px; line-height: 1.1; }
+  .proj-meta { font-size: 13px; color: var(--muted); }
+
+  /* Calculator */
+  .calc-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .calc-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 34px; align-items: start; }
+  .calc-box, .estimate-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+  .field { margin-bottom: 22px; }
+  .field label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .field input[type="range"] { width: 100%; accent-color: var(--gold-dark); }
+  .field select, .booking-form input {
+    width: 100%; padding: 13px 15px; border-radius: 12px;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    font-size: 14px; outline: none; font-family: inherit;
+  }
+  .field select:focus, .booking-form input:focus { border-color: var(--gold); }
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tier {
+    padding: 13px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg); text-align: center; cursor: pointer; font-size: 13px; font-weight: 500;
+    transition: all .2s ease;
+  }
+  .tier.active { border-color: var(--text); background: var(--text); color: #fff; font-weight: 600; }
+  .estimate-price { font-size: clamp(38px, 4.5vw, 54px); color: var(--text); line-height: 1.05; margin: 10px 0 6px; }
+  .estimate-list { list-style: none; margin: 22px 0 26px; font-size: 14px; color: var(--muted); }
+  .estimate-list li { padding: 9px 0; border-bottom: 1px solid rgba(24,24,22,0.07); }
+
+  /* Process */
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px; box-shadow: var(--shadow-sm);
+  }
+  .step-num { font-size: 11px; color: var(--gold-dark); letter-spacing: 0.16em; font-weight: 700; }
+  .step h3 { font-size: 26px; margin: 8px 0 8px; }
+  .step p { font-size: 13.5px; color: var(--muted); }
+
+  /* Booking */
+  .booking-card {
+    background:
+      linear-gradient(120deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.62) 100%),
+      url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=90') center/cover;
+    border: 1px solid var(--border); border-radius: 24px; padding: 48px;
+    box-shadow: var(--shadow-lg);
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+  }
+  .booking-form { display: grid; gap: 13px; background: #fff; padding: 26px; border-radius: 16px; border: 1px solid var(--border); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    background: #fff;
+    padding: 34px 0; color: var(--muted); font-size: 13px;
+  }
+  .footer-flex { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  /* Minimal Welcome Popup */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(22, 22, 20, 0.48); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity .28s ease;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 22px;
+    max-width: 440px; width: 100%; padding: 34px 30px; text-align: center;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.18); position: relative;
+    transform: translateY(10px); transition: transform .28s ease;
+  }
+  .modal-overlay.show .modal-box { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 14px; right: 16px; background: none; border: none;
+    font-size: 22px; color: var(--muted); cursor: pointer;
+  }
+  .modal-box h3 { font-size: 32px; line-height: 1.1; margin: 8px 0 10px; color: var(--text); }
+  .modal-box p { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+
+  @media (max-width: 960px) {
+    .calc-grid, .booking-card { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hero { min-height: auto; background: linear-gradient(180deg, rgba(250,249,246,0.93), rgba(250,249,246,0.96)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80') center/cover; }
+  }
+  @media (max-width: 600px) {
+    .portfolio-grid, .process-grid, .tier-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr; gap: 14px; width: 100%; }
+    .booking-card { padding: 24px; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  Custom Interactive Demo prepared for <strong>Inshaat Homes &amp; Interiors (Srinagar)</strong> • Built by Automate Flow
+</div>
+
+<div class="modal-overlay" id="welcomeModal" aria-modal="true" role="dialog">
+  <div class="modal-box" style="text-align:left;">
+    <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+    <span class="eyebrow" style="margin-bottom:4px;">Quick Inquiry</span>
+    <h3 style="margin-top:2px;">Get a Free Estimate</h3>
+    <p style="margin-bottom:16px;">Share your project details for a callback &amp; site visit in Srinagar.</p>
+    <form class="booking-form" id="popupForm" style="padding:0;border:none;background:transparent;gap:10px;">
+      <input type="text" id="popName" placeholder="Your Full Name" required />
+      <input type="tel" id="popPhone" placeholder="WhatsApp Number" required />
+      <select id="popService" style="width:100%;padding:12px 14px;border-radius:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);font-size:14px;font-family:inherit;">
+        <option>Turnkey Construction</option>
+        <option>Complete Home Interiors</option>
+        <option>Modular Kitchen &amp; Wardrobes</option>
+      </select>
+      <input type="text" id="popLocation" placeholder="Location (e.g. Rajbagh, Hyderpora)" required />
+      <button type="submit" class="btn btn-dark" style="width:100%;margin-top:4px;">Submit Inquiry via WhatsApp →</button>
+    </form>
+    <button type="button" id="exploreBtn" style="display:block;margin:12px auto 0;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;">Skip &amp; Explore Demo</button>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <!-- Crisp Architectural Monogram Logo (can swap with official PNG anytime) -->
+      <svg class="brand-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Inshaat Homes Logo">
+        <rect x="2" y="2" width="44" height="44" rx="4" stroke="#161614" stroke-width="1.8"/>
+        <path d="M12 34V18L24 10L36 18V34" stroke="#9a7438" stroke-width="1.8"/>
+        <path d="M19 34V22H29V34" stroke="#161614" stroke-width="1.8"/>
+        <circle cx="24" cy="16" r="1.6" fill="#9a7438"/>
+      </svg>
+      <div>
+        <div class="brand-name serif">Inshaat Homes</div>
+        <div class="brand-sub">&amp; Interiors • Srinagar</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#calculator">Sq.ft. Calculator</a>
+      <a href="#process">Process</a>
+      <a href="#book">Book Site Visit</a>
+    </nav>
+    <a class="btn btn-dark" href="#book">Free Consultation</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">Turnkey Construction &amp; Interiors • Kashmir</span>
+      <h1>Homes Built With <em>Precision.</em> Interiors Crafted To Last.</h1>
+      <p>From architectural planning and full turnkey construction to bespoke modular kitchens and living spaces in Srinagar — one dedicated team, transparent sq.ft. pricing, and on-time handover.</p>
+      <div class="hero-cta">
+        <a href="#calculator" class="btn btn-dark">Calculate Project Cost →</a>
+        <a href="https://wa.me/917006904694?text=Hi%20Inshaat%20Homes%2C%20I%20would%20like%20to%20book%20a%20site%20visit%20and%20discuss%20my%20project." target="_blank" class="btn btn-wa">WhatsApp Us</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>13.2K+</strong><span>IG Community</span></div>
+        <div><strong>100%</strong><span>Turnkey Build</span></div>
+        <div><strong>Clear</strong><span>Sq.ft. Pricing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2>Signature Work Across Srinagar</h2>
+      </div>
+      <p>Clean project storytelling built to turn Instagram &amp; Meta Ad clicks into qualified site-visit bookings.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="turnkey">Turnkey Homes</button>
+      <button class="filter-btn" data-filter="interior">Luxury Interiors</button>
+      <button class="filter-btn" data-filter="kitchen">Modular Kitchens</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="proj-card" data-cat="turnkey">
+        <div class="proj-img-wrap"><div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80')"></div></div>
+        <div class="proj-body">
+          <span class="proj-tag">Turnkey Construction</span>
+          <h3>Rajbagh Modern Residence</h3>
+          <div class="proj-meta">3,200 sq.ft. • Architecture + Civil + Interiors</div>
+        </div>
+      </div>
+      <div class="proj-card" data-cat="interior">
+        <div class="proj-img-wrap"><div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80')"></div></div>
+        <div class="proj-body">
+          <span class="proj-tag">Luxury Interior</span>
+          <h3>Warm Walnut Living Suite</h3>
+          <div class="proj-meta">1,800 sq.ft. • Custom Panelling &amp; Lighting</div>
+        </div>
+      </div>
+      <div class="proj-card" data-cat="kitchen">
+        <div class="proj-img-wrap"><div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80')"></div></div>
+        <div class="proj-body">
+          <span class="proj-tag">Modular Kitchen</span>
+          <h3>Matte Stone &amp; Brass Kitchen</h3>
+          <div class="proj-meta">Acrylic Finish • Soft-Close Hardware</div>
+        </div>
+      </div>
+      <div class="proj-card" data-cat="interior">
+        <div class="proj-img-wrap"><div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80')"></div></div>
+        <div class="proj-body">
+          <span class="proj-tag">Bedroom Suite</span>
+          <h3>Sanat Nagar Master Suite</h3>
+          <div class="proj-meta">Walk-in Wardrobe • Acoustic Headboard</div>
+        </div>
+      </div>
+      <div class="proj-card" data-cat="turnkey">
+        <div class="proj-img-wrap"><div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80')"></div></div>
+        <div class="proj-body">
+          <span class="proj-tag">Turnkey Villa</span>
+          <h3>Hyderpora Family Villa</h3>
+          <div class="proj-meta">2,600 sq.ft. • Complete Handover</div>
+        </div>
+      </div>
+      <div class="proj-card" data-cat="kitchen">
+        <div class="proj-img-wrap"><div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80')"></div></div>
+        <div class="proj-body">
+          <span class="proj-tag">Modular Kitchen</span>
+          <h3>L-Shape Island Kitchen</h3>
+          <div class="proj-meta">Quartz Countertop • Integrated Storage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculator" class="calc-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Instant Quote Estimator</span>
+        <h2>Sq.ft. Project Cost Calculator</h2>
+      </div>
+      <p>Filters serious buyers automatically and sends their exact project size, finish choice, and budget straight to your WhatsApp.</p>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-box">
+        <div class="field">
+          <label><span>Project Area</span><strong id="areaLabel" style="color:var(--gold-dark)">1,500 sq.ft.</strong></label>
+          <input type="range" id="areaRange" min="400" max="5000" step="100" value="1500" />
+        </div>
+        <div class="field">
+          <label><span>Project Type</span></label>
+          <select id="projectType">
+            <option value="turnkey">Turnkey Construction (Civil + Interiors)</option>
+            <option value="interior">Complete Home Interiors</option>
+            <option value="kitchen">Modular Kitchen &amp; Wardrobes</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label><span>Finish Category</span></label>
+          <div class="tier-grid">
+            <div class="tier" data-tier="standard">Standard</div>
+            <div class="tier active" data-tier="premium">Premium</div>
+            <div class="tier" data-tier="luxury">Luxury</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimate-box">
+        <span class="eyebrow" style="margin-bottom:4px;">Estimated Budget Range</span>
+        <div class="estimate-price serif" id="priceRange">₹25.5L – ₹31.2L</div>
+        <p style="font-size:13px;color:var(--muted);" id="rateNote">Based on ₹1,700–₹2,080 / sq.ft. (illustrative demo rates)</p>
+        <ul class="estimate-list">
+          <li>✓ 3D Design &amp; Space Planning</li>
+          <li>✓ Dedicated Site Supervision</li>
+          <li>✓ Branded Materials &amp; Warranty</li>
+          <li>✓ Milestone-Based Transparent Billing</li>
+        </ul>
+        <a id="waQuoteBtn" href="#" target="_blank" class="btn btn-wa" style="width:100%;">Send This Estimate on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How We Work</span>
+        <h2>Simple 4-Step Turnkey Process</h2>
+      </div>
+      <p>Clear milestones so homeowners feel confident choosing Inshaat Homes over unorganized contractors.</p>
+    </div>
+    <div class="process-grid">
+      <div class="step"><span class="step-num">STEP 01</span><h3>Site Visit</h3><p>On-site measurement, lifestyle discussion, and initial budget alignment in Srinagar.</p></div>
+      <div class="step"><span class="step-num">STEP 02</span><h3>3D Design</h3><p>Realistic layouts, material boards, and line-by-line transparent quotation.</p></div>
+      <div class="step"><span class="step-num">STEP 03</span><h3>Execution</h3><p>Supervised civil &amp; interior work with regular WhatsApp progress updates.</p></div>
+      <div class="step"><span class="step-num">STEP 04</span><h3>Handover</h3><p>Final quality check, deep cleaning, and ready-to-move-in key handover.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="container">
+    <div class="booking-card">
+      <div>
+        <span class="eyebrow">Book A Site Visit</span>
+        <h2 style="font-size:clamp(34px,3.8vw,48px);line-height:1.08;margin-bottom:14px;">Ready to Build Your Dream Home in Srinagar?</h2>
+        <p style="color:var(--muted);font-size:15px;">Fill in your basic details and our team will connect on WhatsApp within minutes to schedule your site visit.</p>
+      </div>
+      <form class="booking-form" id="visitForm">
+        <input type="text" id="clientName" placeholder="Your Full Name" required />
+        <input type="tel" id="clientPhone" placeholder="WhatsApp Number" required />
+        <input type="text" id="clientLocation" placeholder="Project Location (e.g. Rajbagh, Hyderpora)" required />
+        <button type="submit" class="btn btn-dark" style="width:100%;">Book Free Site Visit via WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-flex">
+    <div><strong style="color:var(--text);">Inshaat Homes &amp; Interiors</strong> • Srinagar, Jammu &amp; Kashmir</div>
+    <div>Phone / WhatsApp: <a href="tel:+917006904694" style="color:var(--gold-dark);font-weight:600;">+91 70069 04694</a> • <a href="https://www.instagram.com/iinshaat/" target="_blank" style="color:var(--gold-dark);font-weight:600;">@iinshaat</a></div>
+  </div>
+</footer>
+
+<script>
+  // Portfolio Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.proj-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Sq.ft. Quote Calculator
+  const rates = {
+    turnkey:  { standard: [1450, 1750], premium: [1700, 2080], luxury: [2200, 2800] },
+    interior: { standard: [1100, 1350], premium: [1400, 1750], luxury: [1850, 2400] },
+    kitchen:  { standard: [1300, 1600], premium: [1650, 2050], luxury: [2150, 2700] }
+  };
+  let activeTier = 'premium';
+  const areaRange = document.getElementById('areaRange');
+  const areaLabel = document.getElementById('areaLabel');
+  const projectType = document.getElementById('projectType');
+  const priceRange = document.getElementById('priceRange');
+  const rateNote = document.getElementById('rateNote');
+  const waQuoteBtn = document.getElementById('waQuoteBtn');
+
+  function fmtLakhs(n) { return '₹' + (n / 100000).toFixed(1) + 'L'; }
+  function updateCalc() {
+    const area = parseInt(areaRange.value, 10);
+    const type = projectType.value;
+    const [lowR, highR] = rates[type][activeTier];
+    const low = area * lowR;
+    const high = area * highR;
+    areaLabel.textContent = area.toLocaleString('en-IN') + ' sq.ft.';
+    priceRange.textContent = `${fmtLakhs(low)} – ${fmtLakhs(high)}`;
+    rateNote.textContent = `Based on ₹${lowR.toLocaleString('en-IN')}–₹${highR.toLocaleString('en-IN')} / sq.ft. (demo estimate)`;
+    const typeName = projectType.options[projectType.selectedIndex].text;
+    const msg = `Hi Inshaat Homes team,\nI checked your Sq.ft. Calculator:\n• Area: ${area} sq.ft.\n• Type: ${typeName}\n• Finish: ${activeTier.toUpperCase()}\n• Est. Budget: ${fmtLakhs(low)} – ${fmtLakhs(high)}\n\nPlease share details & book a site visit.`;
+    waQuoteBtn.href = `https://wa.me/917006904694?text=${encodeURIComponent(msg)}`;
+  }
+  document.querySelectorAll('.tier').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tier').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      activeTier = t.dataset.tier;
+      updateCalc();
+    });
+  });
+  areaRange.addEventListener('input', updateCalc);
+  projectType.addEventListener('change', updateCalc);
+  updateCalc();
+
+  // Booking Form -> WhatsApp
+  document.getElementById('visitForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('clientName').value.trim();
+    const p = document.getElementById('clientPhone').value.trim();
+    const loc = document.getElementById('clientLocation').value.trim();
+    const msg = `Hi Inshaat Homes team,\nI'd like to book a free site visit.\n• Name: ${n}\n• Phone: ${p}\n• Location: ${loc}`;
+    window.open(`https://wa.me/917006904694?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+
+  // Minimal Welcome Popup on open
+  const welcomeModal = document.getElementById('welcomeModal');
+  const closeWelcome = () => welcomeModal.classList.remove('show');
+  setTimeout(() => welcomeModal.classList.add('show'), 350);
+  document.getElementById('closeModal').addEventListener('click', closeWelcome);
+  document.getElementById('exploreBtn').addEventListener('click', closeWelcome);
+  welcomeModal.addEventListener('click', e => { if (e.target === welcomeModal) closeWelcome(); });
+
+  // Popup Inquiry Form -> WhatsApp
+  document.getElementById('popupForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('popName').value.trim();
+    const p = document.getElementById('popPhone').value.trim();
+    const s = document.getElementById('popService').value;
+    const loc = document.getElementById('popLocation').value.trim();
+    const msg = `Hi Inshaat Homes team,\nNew Inquiry from website:\n• Name: ${n}\n• Phone: ${p}\n• Service: ${s}\n• Location: ${loc}`;
+    window.open(`https://wa.me/917006904694?text=${encodeURIComponent(msg)}`, '_blank');
+    closeWelcome();
+  });
+</script>
+</body>
+</html>
